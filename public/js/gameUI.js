@@ -15,6 +15,7 @@ class GameUI {
     this.unreadChatCount = 0;
     this.lastClueCount = 0;
     this.lastDiscussionClueCount = 0;
+    this.lastGameOverSoundKey = null;
   }
 
   // =========================================================================
@@ -160,6 +161,7 @@ class GameUI {
   setupRoleReveal(privateState) {
     if (!privateState) return;
 
+    this.lastGameOverSoundKey = null;
     this.isCardFlipped = false;
     const card = document.getElementById('secret-card');
     if (card) {
@@ -694,10 +696,26 @@ class GameUI {
   // =========================================================================
   // GAME OVER / VICTORY
   // =========================================================================
-  renderGameOver(state, isHost) {
+  renderGameOver(state, isHost, myPlayerId = null) {
     if (!state) return;
 
-    sounds.playVictory();
+    const civWin = state.winnerTeam === 'civilian';
+    const soundKey = `${state.roundNumber || 0}:${state.winnerTeam || ''}`;
+    if (this.lastGameOverSoundKey !== soundKey) {
+      this.lastGameOverSoundKey = soundKey;
+      const myReveal = state.revealedRoles?.find(p => p.id === myPlayerId);
+      const myRole = myReveal?.role || null;
+      if (myRole === 'civilian') {
+        if (civWin) sounds.playCivilianWin();
+        else sounds.playCivilianLoss();
+      } else if (myRole === 'undercover') {
+        if (!civWin) sounds.playUndercoverWin();
+        else sounds.playUndercoverLoss();
+      } else {
+        if (civWin) sounds.playCivilianWin();
+        else sounds.playUndercoverWin();
+      }
+    }
 
     const titleEl = document.getElementById('victory-team-title');
     const subtitleEl = document.getElementById('victory-team-subtitle');
@@ -707,8 +725,6 @@ class GameUI {
     const rolesGrid = document.getElementById('final-roles-grid');
     const leaderboardEl = document.getElementById('final-leaderboard');
     const hostControls = document.getElementById('game-over-host-controls');
-
-    const civWin = state.winnerTeam === 'civilian';
 
     if (iconEl) iconEl.textContent = civWin ? '🏆' : '🕵️';
     if (titleEl) {

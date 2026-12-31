@@ -805,7 +805,7 @@ class App {
           gameUI.renderElimination(state, client.isHost);
           break;
         case 'game_over':
-          gameUI.renderGameOver(state, client.isHost);
+          gameUI.renderGameOver(state, client.isHost, client.playerId);
           break;
       }
     });

@@ -165,34 +165,87 @@ class SoundEngine {
     } catch (e) {}
   }
 
-  // Victory harmonic chime
-  playVictory() {
+  // Helper to schedule a sequence of notes
+  _playSequence(notes, defaultType = 'triangle', volume = 0.2) {
     if (this.muted) return;
     this.init();
     if (!this.audioCtx) return;
 
     try {
-      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
       const now = this.audioCtx.currentTime;
-
-      notes.forEach((freq, idx) => {
+      notes.forEach((n) => {
         const osc = this.audioCtx.createOscillator();
         const gain = this.audioCtx.createGain();
-        const startTime = now + idx * 0.1;
+        const start = now + n.t;
+        const dur = n.d || 0.25;
 
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, startTime);
+        osc.type = n.type || defaultType;
+        osc.frequency.setValueAtTime(n.f, start);
+        if (n.to) {
+          osc.frequency.exponentialRampToValueAtTime(n.to, start + dur);
+        }
 
-        gain.gain.setValueAtTime(0.2, startTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.5);
+        const peak = n.v != null ? n.v : volume;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(peak, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
 
         osc.connect(gain);
         gain.connect(this.audioCtx.destination);
 
-        osc.start(startTime);
-        osc.stop(startTime + 0.5);
+        osc.start(start);
+        osc.stop(start + dur + 0.02);
       });
     } catch (e) {}
+  }
+
+  // Victory harmonic chime (generic fallback)
+  playVictory() {
+    this.playCivilianWin();
+  }
+
+  // Civilians Win: bright, heroic rising major fanfare
+  playCivilianWin() {
+    this._playSequence([
+      { f: 523.25, t: 0.00, d: 0.16, type: 'triangle', v: 0.22 }, // C5
+      { f: 659.25, t: 0.10, d: 0.16, type: 'triangle', v: 0.22 }, // E5
+      { f: 783.99, t: 0.20, d: 0.18, type: 'triangle', v: 0.24 }, // G5
+      { f: 1046.50, t: 0.32, d: 0.55, type: 'triangle', v: 0.26 }, // C6
+      { f: 523.25, t: 0.32, d: 0.55, type: 'sine', v: 0.14 },     // C5 harmony
+      { f: 783.99, t: 0.32, d: 0.55, type: 'sine', v: 0.14 }      // G5 harmony
+    ]);
+  }
+
+  // Civilians Lost: gentle, somber descending minor notes
+  playCivilianLoss() {
+    this._playSequence([
+      { f: 392.00, t: 0.00, d: 0.26, type: 'triangle', v: 0.22 }, // G4
+      { f: 349.23, t: 0.22, d: 0.26, type: 'triangle', v: 0.21 }, // F4
+      { f: 311.13, t: 0.44, d: 0.30, type: 'triangle', v: 0.20 }, // Eb4
+      { f: 261.63, to: 240.00, t: 0.68, d: 0.60, type: 'sawtooth', v: 0.13 } // C4 slump
+    ]);
+  }
+
+  // Undercover Win: sneaky, thrilling spy-mission sting
+  playUndercoverWin() {
+    this._playSequence([
+      { f: 220.00, t: 0.00, d: 0.16, type: 'sawtooth', v: 0.16 }, // A3
+      { f: 261.63, t: 0.14, d: 0.16, type: 'sawtooth', v: 0.16 }, // C4
+      { f: 311.13, t: 0.28, d: 0.18, type: 'sawtooth', v: 0.18 }, // Eb4
+      { f: 440.00, t: 0.44, d: 0.22, type: 'triangle', v: 0.24 }, // A4
+      { f: 659.25, t: 0.58, d: 0.55, type: 'triangle', v: 0.25 }, // E5
+      { f: 110.00, t: 0.58, d: 0.55, type: 'sawtooth', v: 0.13 }  // A2 spy bass
+    ]);
+  }
+
+  // Undercover Lost (Caught!): dramatic busted descending alarm sting
+  playUndercoverLoss() {
+    this._playSequence([
+      { f: 466.16, t: 0.00, d: 0.16, type: 'square', v: 0.13 },   // Bb4 alert
+      { f: 392.00, t: 0.18, d: 0.16, type: 'square', v: 0.13 },   // G4 alert
+      { f: 329.63, t: 0.36, d: 0.22, type: 'sawtooth', v: 0.16 }, // E4
+      { f: 233.08, to: 130.81, t: 0.58, d: 0.65, type: 'sawtooth', v: 0.20 } // busted drop
+    ]);
   }
 }
 

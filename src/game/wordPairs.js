@@ -1,816 +1,816 @@
 /**
- * Curated dataset of authentic Indian word pairs with short context descriptions.
- * Designed to be culturally familiar, closely related yet subtly distinct for engaging clues and deduction.
+ * Curated dataset of authentic Indian word pairs with easy Hinglish descriptions.
+ * Simple, everyday explanations so every player understands their word instantly.
  */
 
 export const WORD_PAIRS = [
   // ==================== FOOD & DRINKS (25 pairs) ====================
   {
     civilian: "Chai",
-    civilianDesc: "Everyday spiced milk tea brewed with ginger and cardamom, loved at tapris across India.",
+    civilianDesc: "Roz peene wali adrak aur elaichi wali doodh ki garam chai, jo har nukkad par milti hai.",
     undercover: "Filter Coffee",
-    undercoverDesc: "Frothy South Indian coffee brewed from strong decoction and hot milk in a brass tumbler.",
+    undercoverDesc: "South India ki strong aur jhaag wali coffee, jo garam doodh ke saath chhote steel glass mein milti hai.",
     category: "Food"
   },
   {
     civilian: "Samosa",
-    civilianDesc: "Triangular crispy deep-fried pastry stuffed with spiced potatoes and peas, served with chutney.",
+    civilianDesc: "Tikona (triangle) aur crispy snack, jisme masala aloo aur matar bhare hote hain aur chutney ke saath khate hain.",
     undercover: "Kachori",
-    undercoverDesc: "Round, flaky fried puffed pastry stuffed with spiced lentils, onions, or besan.",
+    undercoverDesc: "Gol aur khasta tali hui puri jisme masaledar daal, pyaaz ya besan bhara hota hai.",
     category: "Food"
   },
   {
     civilian: "Biryani",
-    civilianDesc: "Fragrant slow-cooked basmati rice layered with rich spices, saffron, and marinated filling.",
+    civilianDesc: "Khushboo wali masaledar chawal ki dish, jisme layer laga ke slow cook kiya jata hai.",
     undercover: "Pulao",
-    undercoverDesc: "Light aromatic rice cooked together in seasoned broth with mild whole spices and veggies.",
+    undercoverDesc: "Halke masalon aur sabziyon ke saath ek saath pakaye hue simple aur tasty chawal.",
     category: "Food"
   },
   {
     civilian: "Gulab Jamun",
-    civilianDesc: "Soft golden khoya dumplings fried and soaked in warm, fragrant rose-cardamom sugar syrup.",
+    civilianDesc: "Khoya ke gol aur soft gole, jinhe tal kar garam aur meethi chashni mein duboya jata hai.",
     undercover: "Rasgulla",
-    undercoverDesc: "Spongy, snow-white cottage cheese (chenna) balls soaked in light, cool sugar syrup.",
+    undercoverDesc: "Safed aur spongy chenna ke gole, jo thandi aur patli chashni mein doobe hote hain.",
     category: "Food"
   },
   {
     civilian: "Pani Puri",
-    civilianDesc: "Crisp hollow fried puris filled with boiled potatoes and spicy, tangy chilled mint water.",
+    civilianDesc: "Karari gol puri jisme aloo aur thanda, teekha aur khatta paani bhar ke ek saath khate hain.",
     undercover: "Dahi Puri",
-    undercoverDesc: "Crisp puffed puris filled with potatoes and loaded with thick sweetened curd, sev, and chutney.",
+    undercoverDesc: "Karari puri jisme aloo ke saath meetha dahi, sev aur chutney upar se daali jati hai.",
     category: "Food"
   },
   {
     civilian: "Dosa",
-    civilianDesc: "Crisp, golden thin crepe made from fermented rice and lentil batter, served with sambar.",
+    civilianDesc: "Patla aur crispy South Indian chilla, jo chawal-daal ke ghol se banta hai aur sambar ke saath khate hain.",
     undercover: "Idli",
-    undercoverDesc: "Soft, fluffy steamed white savory cakes made from fermented rice and urad dal batter.",
+    undercoverDesc: "Safed, soft aur phooli hui steam ki hui dish, jo sambar aur nariyal chutney ke saath khate hain.",
     category: "Food"
   },
   {
     civilian: "Pav Bhaji",
-    civilianDesc: "Spicy, buttery mashed vegetable curry served piping hot with pan-toasted buttered buns.",
+    civilianDesc: "Teekhi aur butter wali mashed sabzi ki bhaji, jo garam-garam sekhe hue pav ke saath khate hain.",
     undercover: "Chhole Bhature",
-    undercoverDesc: "Rich, spicy Punjabi chickpea curry served with large, puffed deep-fried leavened bread.",
+    undercoverDesc: "Punjabi masaledar chhole ki sabzi, jo bade aur phoole hue tale bhature ke saath khate hain.",
     category: "Food"
   },
   {
     civilian: "Jalebi",
-    civilianDesc: "Pretzel-shaped fermented flour spirals deep-fried and dipped in sticky saffron sugar syrup.",
+    civilianDesc: "Gol-gol ghumi hui karari meethi mithai, jo garam chashni mein dubo ke banayi jati hai.",
     undercover: "Imarti",
-    undercoverDesc: "Circular floral-shaped sweet made from urad dal batter, deep-fried and soaked in warm syrup.",
+    undercoverDesc: "Urad daal se bani phool jaisi gol mithai, jo talne ke baad chashni mein duboyi jati hai.",
     category: "Food"
   },
   {
     civilian: "Vada Pav",
-    civilianDesc: "Mumbai's iconic street burger: spiced potato fritter in a bun with spicy garlic and chili chutney.",
+    civilianDesc: "Mumbai ka famous street snack: pav ke beech masaledar aloo ka vada aur teekhi lahsun chutney.",
     undercover: "Bun Maska",
-    undercoverDesc: "Soft Irani cafe bun slathered with generous butter, best dipped in hot steaming chai.",
+    undercoverDesc: "Soft bun ke beech khoob saara butter laga ke garam chai mein dubo ke khane wala snack.",
     category: "Food"
   },
   {
     civilian: "Lassi",
-    civilianDesc: "Thick, creamy yogurt drink blended sweet with malai, cardamom, or mango in a clay kulhad.",
+    civilianDesc: "Gaadha aur meetha dahi ka drink, jisme malai, elaichi ya aam daal ke kulhad mein peete hain.",
     undercover: "Chaas",
-    undercoverDesc: "Thin, refreshing salted buttermilk tempered with roasted cumin, green chilies, and coriander.",
+    undercoverDesc: "Patla aur namkeen mattha, jisme jeera, namak aur hara dhaniya daal ke garmi mein peete hain.",
     category: "Food"
   },
   {
     civilian: "Paneer Tikka",
-    civilianDesc: "Cubes of fresh Indian cottage cheese marinated in spiced yogurt and grilled in a tandoor.",
+    civilianDesc: "Dahi aur masalon mein lapeet kar tandoor mein sekhe hue paneer ke tasty tukde.",
     undercover: "Chicken Tikka",
-    undercoverDesc: "Boneless chicken pieces marinated in tandoori spices and roasted to smoky perfection.",
+    undercoverDesc: "Masalon mein marinate karke aag ya tandoor par bhune hue bina haddi ke chicken ke pieces.",
     category: "Food"
   },
   {
     civilian: "Paratha",
-    civilianDesc: "Layered whole wheat flatbread shallow-fried with desi ghee or butter on a hot tawa.",
+    civilianDesc: "Tawa par ghee ya butter laga ke sekhi hui gehu ke aate ki bhari aur crispy roti.",
     undercover: "Naan",
-    undercoverDesc: "Soft, pillowy leavened flatbread slapped onto the inner clay walls of a flaming tandoor.",
+    undercoverDesc: "Tandoor ke andar chipka kar banayi gayi soft aur moti maide ki roti.",
     category: "Food"
   },
   {
     civilian: "Maggi",
-    civilianDesc: "India's beloved 2-minute instant noodles cooked with tastemaker, onions, and spicy masala.",
+    civilianDesc: "Sabka favourite 2-minute wala instant noodles, jo masala aur pyaaz daal ke jaldi ban jata hai.",
     undercover: "Chowmein",
-    undercoverDesc: "Wok-tossed street style noodles stir-fried with crunchy cabbage, soy sauce, and green chilies.",
+    undercoverDesc: "Street style noodles jo kadai mein patta gobhi, mirch aur soy sauce ke saath fry kiye jate hain.",
     category: "Food"
   },
   {
     civilian: "Kulfi",
-    civilianDesc: "Dense, creamy traditional Indian frozen milk dessert infused with pistachio, saffron, or rabri.",
+    civilianDesc: "Gaadhe doodh ko jama kar banayi gayi desi thandi mithai, aksar pista ya kesar ke flavour mein.",
     undercover: "Ice Cream",
-    undercoverDesc: "Whipped, airy chilled frozen dairy treat served in scoops, cones, or cups.",
+    undercoverDesc: "Thandi, soft aur creamy dessert jo scoop, cone ya cup mein milti hai.",
     category: "Food"
   },
   {
     civilian: "Momos",
-    civilianDesc: "Steamed Himalayan flour dumplings filled with minced seasoned filling, served with fiery red chutney.",
+    civilianDesc: "Steam kiye hue maide ke chhote parcels, jinhe teekhi lal chutney ke saath khate hain.",
     undercover: "Dim Sum",
-    undercoverDesc: "Delicate bite-sized Cantonese parcels steamed or fried in traditional bamboo baskets.",
+    undercoverDesc: "Bamboo basket mein steam ya fry kiye hue chhote-chhote Chinese bites.",
     category: "Food"
   },
   {
     civilian: "Rajma Chawal",
-    civilianDesc: "Hearty North Indian comfort meal of red kidney beans in thick onion-tomato gravy over rice.",
+    civilianDesc: "Lal rajma ki gaadhi gravy aur garam chawal wala sabka comfort khana.",
     undercover: "Dal Makhani",
-    undercoverDesc: "Creamy, slow-simmered whole black lentils cooked overnight with lots of butter and cream.",
+    undercoverDesc: "Kaali daal ko dheemi aanch par khoob butter aur cream ke saath paka kar banayi gayi dish.",
     category: "Food"
   },
   {
     civilian: "Gajar Halwa",
-    civilianDesc: "Winter dessert made by simmering grated red carrots with milk, ghee, khoya, and dry fruits.",
+    civilianDesc: "Sardiyon ki special meethi dish, jo ghisay hue lal gajar, doodh, ghee aur dry fruits se banti hai.",
     undercover: "Kheer",
-    undercoverDesc: "Traditional rice pudding prepared by slow-boiling basmati rice with sweet cardamom milk.",
+    undercoverDesc: "Chawal ko meethe doodh aur elaichi mein der tak ubaal kar banayi gayi desi pudding.",
     category: "Food"
   },
   {
     civilian: "Pakora",
-    civilianDesc: "Crisp monsoon fritters made by dipping sliced onions or potatoes in seasoned chickpea batter.",
+    civilianDesc: "Baarish mein khane wale crispy snacks, jo pyaaz ya aloo ko besan mein dubo ke tale jate hain.",
     undercover: "Bhajji",
-    undercoverDesc: "South/West Indian fried fritters made of gram flour batter, commonly made with raw banana or chili.",
+    undercoverDesc: "Besan mein dubo kar tali hui crispy dish, jo aksar mirch ya kachhe kele se banti hai.",
     category: "Food"
   },
   {
     civilian: "Sambhar",
-    civilianDesc: "Lentil-based vegetable stew flavored with tamarind, drumsticks, and freshly ground sambar masala.",
+    civilianDesc: "Imli aur sabziyon wali daal ki khatti-teekhi gravy, jo dosa aur idli ke saath milti hai.",
     undercover: "Rasam",
-    undercoverDesc: "Light, peppery South Indian clear soup brewed with tomatoes, tamarind, garlic, and curry leaves.",
+    undercoverDesc: "South India ka patla, teekha aur chatpata soup jo tamatar, imli aur lahsun se banta hai.",
     category: "Food"
   },
   {
     civilian: "Aloo Paratha",
-    civilianDesc: "Golden tawa flatbread stuffed with spiced mashed potato filling and topped with white butter.",
+    civilianDesc: "Masaledar uble aloo ki stuffing wala garam paratha, jo upar se butter ya dahi ke saath khate hain.",
     undercover: "Gobhi Paratha",
-    undercoverDesc: "Stuffed flatbread packed with finely grated spiced cauliflower, coriander, and green chilies.",
+    undercoverDesc: "Kaddukas ki hui masaledar gobhi, dhaniya aur hari mirch bhar kar banaya gaya paratha.",
     category: "Food"
   },
   {
     civilian: "Rasmalai",
-    civilianDesc: "Flattened cottage cheese patties soaked in chilled, thick saffron milk garnished with pistachios.",
+    civilianDesc: "Soft chenna ki tikkiyan jo thande, gaadhe aur kesar wale meethe doodh mein doobi hoti hain.",
     undercover: "Basundi",
-    undercoverDesc: "Rich sweetened condensed milk dessert flavored with nutmeg, cardamom, and toasted nuts.",
+    undercoverDesc: "Gaadha aur meetha ubla hua doodh jisme elaichi aur dry fruits daal ke thanda khate hain.",
     category: "Food"
   },
   {
     civilian: "Peda",
-    civilianDesc: "Semi-soft circular sweet made from slow-cooked sweetened mawa and cardamom, popular in Mathura.",
+    civilianDesc: "Mawa aur elaichi se bani gol aur thodi soft mithai, jo Mathura ki bahut famous hai.",
     undercover: "Barfi",
-    undercoverDesc: "Dense diamond or square milk fudge often decorated with silver leaf (varq) and nuts.",
+    undercoverDesc: "Doodh ya khoye ki gaadhi chaukor mithai, jis par aksar chandi ka vark aur nuts lage hote hain.",
     category: "Food"
   },
   {
     civilian: "Poha",
-    civilianDesc: "Light breakfast dish of flattened rice tempered with mustard seeds, turmeric, onions, and peanuts.",
+    civilianDesc: "Chivda se bana halka breakfast, jisme rai, haldi, pyaaz aur moongfali ka tadka hota hai.",
     undercover: "Upma",
-    undercoverDesc: "Thick savory South Indian breakfast porridge made from roasted semolina (sooji) and veggies.",
+    undercoverDesc: "Bhuni hui sooji aur sabziyon se banaya gaya South India ka garam aur namkeen breakfast.",
     category: "Food"
   },
   {
     civilian: "Thali",
-    civilianDesc: "A complete round platter offering an assortment of regional curries, dal, roti, rice, and sweet.",
+    civilianDesc: "Ek badi gol plate jisme daal, sabzi, roti, chawal aur mithai sab ek saath serve hota hai.",
     undercover: "Buffet",
-    undercoverDesc: "Self-service banquet spread where guests choose portions from large heated food counters.",
+    undercoverDesc: "Shaadi ya party mein khud jaakar alag-alag counters se apni pasand ka khana lena.",
     category: "Food"
   },
   {
     civilian: "Paan",
-    civilianDesc: "Betel leaf parcel wrapped with gulkand, fennel seeds, supari, and choona, chewed after dinner.",
+    civilianDesc: "Khane ke baad khaya jane wala patta jisme gulkand, saunf aur supari lapeet kar dete hain.",
     undercover: "Mukhwas",
-    undercoverDesc: "Colorful sugar-coated or roasted fennel, sesame, and herbal mouth freshener mix.",
+    undercoverDesc: "Khane ke baad mouth fresh karne ke liye khane wala rang-biranga saunf aur til ka mix.",
     category: "Food"
   },
 
   // ==================== OBJECTS & DAILY LIFE (20 pairs) ====================
   {
     civilian: "Auto Rickshaw",
-    civilianDesc: "Classic green-and-yellow three-wheeler that maneuvers through Indian city traffic with a meter.",
+    civilianDesc: "Teen pahiye wali hara-peela gaadi jo shehar ke traffic mein meter se chalti hai.",
     undercover: "E-Rickshaw",
-    undercoverDesc: "Battery-powered, quiet three-wheeler popular for budget last-mile transport in towns.",
+    undercoverDesc: "Battery se chalne wali shant teen-pahiya gaadi, jo chhoti doori aur saste safar ke liye use hoti hai.",
     category: "Objects"
   },
   {
     civilian: "Metro",
-    civilianDesc: "Fast, air-conditioned rapid transit electric train system running on elevated or underground tracks.",
+    civilianDesc: "Tez aur AC wali electric train, jo shehar mein upar bridge ya zameen ke neeche chalti hai.",
     undercover: "Local Train",
-    undercoverDesc: "Massive suburban commuter lifeline with open doors, packed footboards, and daily rush hour.",
+    undercoverDesc: "Roz office jane walon ki bheed wali train, jiske darwaze khule rehte hain jaise Mumbai mein.",
     category: "Objects"
   },
   {
     civilian: "Scooty",
-    civilianDesc: "Gearless, lightweight two-wheeler with footboard storage, popular for daily grocery runs.",
+    civilianDesc: "Bina gear wali halki do-pahiya gaadi, jisme aage saman rakhne ki jagah hoti hai.",
     undercover: "Bullet",
-    undercoverDesc: "Heavy Royal Enfield motorcycle known for its iconic thumping exhaust sound and highway cruising.",
+    undercoverDesc: "Bhaari aur powerful bike jo apne zordaar 'dug-dug' awaaz aur lambi ride ke liye famous hai.",
     category: "Objects"
   },
   {
     civilian: "Tiffin",
-    civilianDesc: "Multi-tiered stainless steel lunch box packed with hot home-cooked rotis, sabzi, and dal.",
+    civilianDesc: "Kai dabbo wala steel ka dabba, jisme ghar ki bani roti, sabzi aur daal office ya school le jate hain.",
     undercover: "Lunch Box",
-    undercoverDesc: "Single compartment plastic or insulated box carried to offices or school with prepared food.",
+    undercoverDesc: "Ek hi dabbe wala plastic ya insulated box, jisme tiffin ki tarah khana pack karke le jate hain.",
     category: "Objects"
   },
   {
     civilian: "Chappal",
-    civilianDesc: "Everyday rubber or leather open slippers left neatly outside the home doorway.",
+    civilianDesc: "Roz ghar ke andar ya bahar pehenne wali open slipper, jo darwaze ke bahar utaar dete hain.",
     undercover: "Jutti",
-    undercoverDesc: "Traditional embroidered, closed-toe leather footwear with curved tips from Punjab or Rajasthan.",
+    undercoverDesc: "Desi kadhai wali band footwear, jo Punjab aur Rajasthan mein shaadi-tyohar par pehnte hain.",
     category: "Objects"
   },
   {
     civilian: "Charpai",
-    civilianDesc: "Traditional rustic bed frame woven with coir ropes, used in verandas, courtyards, and dhabas.",
+    civilianDesc: "Rassi se buni hui lakdi ki desi bed, jo aangan, chhat ya dhabe par aaram ke liye hoti hai.",
     undercover: "Khatia",
-    undercoverDesc: "Handwoven lightweight wooden cot used across rural Indian homes for afternoon naps.",
+    undercoverDesc: "Halki aur haath se buni hui gaon ke ghar ki khat, jis par dopahar mein sote hain.",
     category: "Objects"
   },
   {
     civilian: "Matka",
-    civilianDesc: "Earthen round clay pot that naturally cools drinking water in hot summer months.",
+    civilianDesc: "Mitti ka gol ghada jo bina fridge ke garmiyon mein paani ko naturally thanda rakhta hai.",
     undercover: "Surahi",
-    undercoverDesc: "Long-necked terracotta jug with a narrow spout used to naturally cool and pour water.",
+    undercoverDesc: "Lambi gardan wala mitti ka bartan, jisme paani thanda rehta hai aur aasaani se dala jata hai.",
     category: "Objects"
   },
   {
     civilian: "Gamcha",
-    civilianDesc: "Thin, highly absorbent checkered cotton towel draped over shoulders to wipe off summer sweat.",
+    civilianDesc: "Patla aur sooti checkered tauliya, jise kandhe par rakhte hain aur paseena pochhne ke kaam aata hai.",
     undercover: "Dupatta",
-    undercoverDesc: "Long decorative scarf or stole gracefully draped over the shoulders with traditional attire.",
+    undercoverDesc: "Suit ya lehenga ke saath kandhe par odhne wala lamba aur sundar kapda.",
     category: "Objects"
   },
   {
     civilian: "Diya",
-    civilianDesc: "Small baked clay oil lamp lit with cotton wick and mustard oil to illuminate homes and temples.",
+    civilianDesc: "Mitti ka chhota deepak jo tel aur rui ki batti se jalate hain, khaaskar Diwali aur pooja mein.",
     undercover: "Candle",
-    undercoverDesc: "Wax cylinder with embedded wick that melts steadily as it provides light during power cuts.",
+    undercoverDesc: "Mombatti jo dhaage ke sahare jalti hai aur pighalti jati hai, light jaane par kaam aati hai.",
     category: "Objects"
   },
   {
     civilian: "Belan",
-    civilianDesc: "Slender wooden rolling pin rolled smoothly over dough to shape round rotis and pooris.",
+    civilianDesc: "Lakdi ka lamba gol stick jisse looi ko bel kar gol roti aur puri banayi jati hai.",
     undercover: "Chakla",
-    undercoverDesc: "Round heavy wooden or marble rolling board on which roti dough is placed and flattened.",
+    undercoverDesc: "Gol aur bhaari lakdi ya patthar ka board, jis par rakh ke roti beli jati hai.",
     category: "Objects"
   },
   {
     civilian: "Pressure Cooker",
-    civilianDesc: "Kitchen staple that whistles loudly on the stove while fast-cooking dal, rice, or meat with steam.",
+    civilianDesc: "Kitchen ka wo bartan jo seeti bajata hai aur daal-chawal ko bhaap se jaldi paka deta hai.",
     undercover: "Kadai",
-    undercoverDesc: "Deep, circular thick metallic wok with two handles used for deep-frying and simmering curries.",
+    undercoverDesc: "Gahra aur gol mota bartan jisme do handle hote hain, sabzi banane aur talne ke kaam aata hai.",
     category: "Objects"
   },
   {
     civilian: "Masala Dabba",
-    civilianDesc: "Round stainless steel spice container holding 7 small cups for turmeric, cumin, mustard seeds, etc.",
+    civilianDesc: "Steel ka gol dabba jisme 7 chhoti katoriyan hoti hain — haldi, mirch, jeera, rai rakhne ke liye.",
     undercover: "Spice Jar",
-    undercoverDesc: "Individual glass or ceramic container kept in a kitchen pantry shelf for seasonings.",
+    undercoverDesc: "Kaanch ya plastic ki alag-alag sheeshiyan jo alag masale rakhne ke kaam aati hain.",
     category: "Objects"
   },
   {
     civilian: "Jhula",
-    civilianDesc: "Wooden swing suspended from ceiling rafters in living rooms or verandas for relaxing.",
+    civilianDesc: "Chhat ya aangan mein laga lakdi ka jhoola, jis par baith ke aaram se hawa khaate hain.",
     undercover: "Hammock",
-    undercoverDesc: "Suspended sling made of fabric or rope mesh tied between two outdoor trees for lounging.",
+    undercoverDesc: "Do pedon ke beech bandha hua kapde ya jali wala latakta bistar, jo ghoomne mein use hota hai.",
     category: "Objects"
   },
   {
     civilian: "Agarbatti",
-    civilianDesc: "Fragrant incense stick burned during morning prayers, releasing soothing aromatic smoke.",
+    civilianDesc: "Patli khushboo wali lakdi jise pooja mein jalate hain aur meethi khushboo wala dhuan nikalta hai.",
     undercover: "Dhoop",
-    undercoverDesc: "Concentrated bamboo-less incense cone or paste lit for intense fragrance and purifying poojas.",
+    undercoverDesc: "Bina lakdi wali moti batti ya cone, jo jalne par tez khushboo aur zyada dhuan deti hai.",
     category: "Objects"
   },
   {
     civilian: "Kurta",
-    civilianDesc: "Loose collarless long shirt reaching knee-length, worn over pajamas or jeans for festivals.",
+    civilianDesc: "Gale se ghutne tak ki dheeli aur aaramdayak shirt, jo pajama ya jeans ke saath tyohar par pehnte hain.",
     undercover: "Sherwani",
-    undercoverDesc: "Formal royal coat with button-down front and mandarin collar worn by grooms at weddings.",
+    undercoverDesc: "Shahi aur button wala lamba coat jo dulha apni shaadi mein pehenta hai.",
     category: "Objects"
   },
   {
     civilian: "Sari",
-    civilianDesc: "Graceful six to nine yard unstitched drape wrapped around the waist and pleated over the shoulder.",
+    civilianDesc: "Lamba bina sila kapda jo kamar ke chaaron taraf lapet ke aur kandhe par pallu rakh ke pehna jata hai.",
     undercover: "Lehenga",
-    undercoverDesc: "Long flared embroidered skirt paired with a fitted blouse (choli) and dupatta for celebrations.",
+    undercoverDesc: "Bhaari ghere wali lambi skirt, jise blouse aur dupatte ke saath shaadiyon mein pehnte hain.",
     category: "Objects"
   },
   {
     civilian: "Luggage Bag",
-    civilianDesc: "Large rolling wheeled suitcase packed with clothes for long annual train vacations back home.",
+    civilianDesc: "Pahiye wala bada suitcase jisme kapde bhar ke lambi train ya flight trip par jate hain.",
     undercover: "Duffel Bag",
-    undercoverDesc: "Cylindrical canvas bag with shoulder strap used for gym clothes or quick weekend trips.",
+    undercoverDesc: "Kandhe par latkane wala gol kapde ka bag, jo gym ya chhote weekend trip ke liye best hai.",
     category: "Objects"
   },
   {
     civilian: "Cooler",
-    civilianDesc: "Desert air cooler fitted with water pump and fragrant khas grass pads hummed during scorching May heat.",
+    civilianDesc: "Paani ke pump aur ghaas ke pad wala machine, jo garmi mein thandi hawa aur awaaz deta hai.",
     undercover: "Air Conditioner",
-    undercoverDesc: "Wall-mounted split AC unit running with a remote to cool room temperature on humid summer days.",
+    undercoverDesc: "Deewar par laga AC jo remote se chalta hai aur poore kamre ko barf jaisa thanda kar deta hai.",
     category: "Objects"
   },
   {
     civilian: "Bicycle",
-    civilianDesc: "Classic black roadster cycle with front basket and carrier, used by doodhwalas and students.",
+    civilianDesc: "Do pahiye wali sadak par chalne wali gaadi jisme pedal maarte hain, petrol ki zaroorat nahi hoti.",
     undercover: "Motorbike",
-    undercoverDesc: "Fuel-powered two-wheeler with kickstart or electric starter navigating suburban streets.",
+    undercoverDesc: "Petrol se chalne wali tez do-pahiya gaadi, jise kick ya button se start karte hain.",
     category: "Objects"
   },
   {
     civilian: "Chimta",
-    civilianDesc: "Metal kitchen tongs used to flip hot rotis directly over open stove flames to puff them up.",
+    civilianDesc: "Metal ka wo tool jisse garam roti ko gas ki aag par palat kar sekha aur phulaya jata hai.",
     undercover: "Pincer",
-    undercoverDesc: "Heavy iron pliers-like tool used to securely hold and lift hot boiling pots off the burner.",
+    undercoverDesc: "Lohe ka pakad jisse garam patile ya bartan ko gas se utha ke neeche rakhte hain.",
     category: "Objects"
   },
 
   // ==================== PLACES & GEOGRAPHY (18 pairs) ====================
   {
     civilian: "India Gate",
-    civilianDesc: "Iconic war memorial arch in New Delhi with eternal Amar Jawan Jyoti and wide lawns for ice cream.",
+    civilianDesc: "Delhi ka bada gate aur park, jahan shaam ko log ghoomne aur ice cream khane aate hain.",
     undercover: "Gateway of India",
-    undercoverDesc: "Grand basalt arch standing on Mumbai waterfront overlooking the Arabian Sea and Taj Hotel.",
+    undercoverDesc: "Mumbai mein samundar kinare aur Taj Hotel ke saamne bana hua bada historical gate.",
     category: "Places"
   },
   {
     civilian: "Marine Drive",
-    civilianDesc: "Mumbai's 3-kilometer coastal promenade known as the Queen's Necklace, lit with sea breeze at night.",
+    civilianDesc: "Mumbai ke samundar kinare bani lambi sadak, jo raat ko chamakti lights mein haar jaisi lagti hai.",
     undercover: "Connaught Place",
-    undercoverDesc: "Delhi's colonnaded Georgian-style circular market hub with inner and outer concentric circles.",
+    undercoverDesc: "Delhi ka famous gol market, jisme bade-bade circles, shops aur cafes bane hue hain.",
     category: "Places"
   },
   {
     civilian: "Goa",
-    civilianDesc: "Coastal holiday haven famous for golden sandy beaches, shacks, seafood, and relaxed beach parties.",
+    civilianDesc: "Samundar kinare wali chutti ki jagah — beaches, party, masti aur saste seafood ke liye famous.",
     undercover: "Manali",
-    undercoverDesc: "Scenic Himalayan hill station popular for snow peaks, pine forests, Rohtang Pass, and apple orchards.",
+    undercoverDesc: "Pahadon mein barf, thand, ped aur apple gardens ke liye famous ghoomne ki jagah.",
     category: "Places"
   },
   {
     civilian: "Dhaba",
-    civilianDesc: "Highway roadside eatery serving piping hot tandoori rotis, dal tadka, and tea on wooden khatiya.",
+    civilianDesc: "Highway ke kinare wala khula hotel jahan sasti, garam tandoori roti, daal tadka aur chai milti hai.",
     undercover: "Restaurant",
-    undercoverDesc: "Indoor air-conditioned dining establishment with waiters, printed menus, and formal seating.",
+    undercoverDesc: "AC wala achha khane ka jagah jahan menu card hota hai aur waiter table par khana laate hain.",
     category: "Places"
   },
   {
     civilian: "Kirana Store",
-    civilianDesc: "Neighborhood mom-and-pop grocery shop with provisions in jars, run by a familiar uncle.",
+    civilianDesc: "Gali-mohalle ki chhoti rashan ki dukaan, jahan roz ka zaroori saman aasani se milta hai.",
     undercover: "Supermarket",
-    undercoverDesc: "Large multi-aisle self-service store where customers push shopping carts under bright lights.",
+    undercoverDesc: "Bada AC store jahan trolley leke khud shelf se saman uthate hain aur counter pe bill bharte hain.",
     category: "Places"
   },
   {
     civilian: "Chai Tapri",
-    civilianDesc: "Small roadside tin kiosk with boiling kettle where friends gather for cutting chai and gossip.",
+    civilianDesc: "Sadak kinare chhoti chai ki dukaan jahan dosto ke saath cutting chai aur gup-shup hoti hai.",
     undercover: "Cafe",
-    undercoverDesc: "Trendy urban hangout serving cappuccinos, pastries, and sandwiches with Wi-Fi and mellow music.",
+    undercoverDesc: "Cool si AC jagah jahan mehngi coffee, sandwich aur Wi-Fi ke saath log baithke baatein karte hain.",
     category: "Places"
   },
   {
     civilian: "Ghat",
-    civilianDesc: "Series of stone steps leading down to a sacred river bank, active with evening aartis and boat rides.",
+    civilianDesc: "Nadi ke kinare patthar ki seedhiyan, jahan shaam ko aarti hoti hai aur log naav mein baithte hain.",
     undercover: "Beach",
-    undercoverDesc: "Sandy seashore washed by ocean waves where people stroll and eat bhel puri at sunset.",
+    undercoverDesc: "Samundar ke kinare ret wali jagah, jahan lahrein aati hain aur log sunset dekhte hain.",
     category: "Places"
   },
   {
     civilian: "Chandni Chowk",
-    civilianDesc: "Historic, bustling Old Delhi market famed for crowded lanes, wedding attire, jewelry, and parathas.",
+    civilianDesc: "Purani Delhi ka bheed bhara market — shaadi ke kapde, gehne aur parathon ke liye famous.",
     undercover: "Sarojini Nagar",
-    undercoverDesc: "Delhi's famous bargain shopping market packed with fashion clothing stalls and expert haggling.",
+    undercoverDesc: "Delhi ka sasta fashion market jahan log bargaining karke trendy kapde kharidte hain.",
     category: "Places"
   },
   {
     civilian: "Taj Mahal",
-    civilianDesc: "White marble mausoleum in Agra built by Shah Jahan on the Yamuna river bank, a world wonder.",
+    civilianDesc: "Agra mein safed marble se bani duniya ki famous imarat, jo pyaar ki nishani mani jati hai.",
     undercover: "Qutub Minar",
-    undercoverDesc: "Towering 73-meter red sandstone minaret in Delhi surrounded by lush ancient Mughal ruins.",
+    undercoverDesc: "Delhi mein lal patthar ki bahut oonchi minar, jiske aas-paas purani imaratein hain.",
     category: "Places"
   },
   {
     civilian: "Howrah Bridge",
-    civilianDesc: "Massive cantilever steel bridge over the Hooghly river carrying millions of pedestrians in Kolkata.",
+    civilianDesc: "Kolkata mein Hooghly nadi par bana bada lohe ka bridge, jis par bahut traffic aur log chalte hain.",
     undercover: "Sea Link",
-    undercoverDesc: "Cable-stayed modern freeway bridge connecting Bandra and Worli over the Arabian Sea waters.",
+    undercoverDesc: "Mumbai mein samundar ke upar bana modern taaron wala bridge jo Bandra aur Worli ko jodta hai.",
     category: "Places"
   },
   {
     civilian: "Temple",
-    civilianDesc: "Sacred place of Hindu worship with bell chimes, camphor aartis, prasad counters, and carved spires.",
+    civilianDesc: "Hindu bhagwan ki pooja karne ki jagah, jahan ghanti bajti hai, aarti hoti hai aur prasad milta hai.",
     undercover: "Gurudwara",
-    undercoverDesc: "Sikh place of assembly and prayer with soothing kirtan, Guru Granth Sahib, and 24/7 langar community kitchen.",
+    undercoverDesc: "Sikh dharm ki jagah jahan kirtan sunte hain aur sabko pyar se langar khilaya jata hai.",
     category: "Places"
   },
   {
     civilian: "Railway Station",
-    civilianDesc: "Bustling transit hub with multiple platforms, tea sellers yelling 'chai-garam', and loudspeaker alerts.",
+    civilianDesc: "Jahan trains aati-jaati hain, platforms par 'chai garam' ki awaaz aur announcement sunai deti hai.",
     undercover: "Bus Stand",
-    undercoverDesc: "City depot where government and private buses pull into bays for interstate passenger travel.",
+    undercoverDesc: "Jahan se doosre shehar ya mohalle jane ke liye sarkari aur private buses milti hain.",
     category: "Places"
   },
   {
     civilian: "Sabzi Mandi",
-    civilianDesc: "Open-air wholesale morning market where vendors shout loud prices for fresh farm vegetables.",
+    civilianDesc: "Subah lagne wala khula bazaar jahan taazi sabziyan saste aur thok daam mein milti hain.",
     undercover: "Fruit Market",
-    undercoverDesc: "Vibrant marketplace lined with seasonal mangoes, apples, papayas, and citrus wooden crates.",
+    undercoverDesc: "Bazaar jahan aam, seb, kele aur mausami phal peti aur thele par sajaye hote hain.",
     category: "Places"
   },
   {
     civilian: "Hostel",
-    civilianDesc: "Shared student or traveler accommodation with bunk beds, mess food, and late-night study sessions.",
+    civilianDesc: "Students ke rehne ki shared jagah, jahan mess ka khana, doston ki masti aur raat ki padhai hoti hai.",
     undercover: "PG (Paying Guest)",
-    undercoverDesc: "Rented residential room for working professionals with meals and basic home amenities provided.",
+    undercoverDesc: "Kiraye ka kamra jisme rehne aur khane ki suvidha milti hai, aksar job ya padhai walon ke liye.",
     category: "Places"
   },
   {
     civilian: "Village Chaupal",
-    civilianDesc: "Community raised platform under a banyan tree where village elders gather to discuss village matters.",
+    civilianDesc: "Gaon mein ped ke neeche bana chabutara jahan bade-buzurg baith ke baatein aur faisle karte hain.",
     undercover: "Panchayat Ghar",
-    undercoverDesc: "Official administrative building where local elected village representatives conduct meetings.",
+    undercoverDesc: "Gaon ki sarkari building jahan sarpanch aur member official meetings karte hain.",
     category: "Places"
   },
   {
     civilian: "Ganga",
-    civilianDesc: "Sacred holy river originating in the Himalayas, flowing past Haridwar, Prayagraj, and Varanasi.",
+    civilianDesc: "India ki sabse pavitra nadi jo Haridwar aur Banaras se hokar guzarti hai.",
     undercover: "Yamuna",
-    undercoverDesc: "Major northern river passing through Mathura, Delhi, and Agra before merging at the Sangam.",
+    undercoverDesc: "North India ki badi nadi jo Mathura, Delhi aur Agra se hokar behti hai.",
     category: "Places"
   },
   {
     civilian: "Shimla",
-    civilianDesc: "Colonial summer capital nestled in Himachal hills with the famous pedestrian Mall Road and toy train.",
+    civilianDesc: "Himachal ki thandi hill station jagah — Mall Road aur toy train ke liye bahut famous.",
     undercover: "Darjeeling",
-    undercoverDesc: "Hill town in West Bengal renowned for emerald tea gardens, Kanchenjunga views, and toy train.",
+    undercoverDesc: "West Bengal ki pahadi jagah jo chai ke bagaan aur toy train ke liye famous hai.",
     category: "Places"
   },
   {
     civilian: "Kashmir",
-    civilianDesc: "Northern valley paradise known for snow-capped peaks, shikara boat rides on Dal Lake, and Chinar trees.",
+    civilianDesc: "Barf wale pahad, Dal Lake ki boat ride aur khoobsurat wadiyon wali North India ki jannat.",
     undercover: "Kerala",
-    undercoverDesc: "God's Own Country in the South celebrated for tranquil backwaters, houseboats, and coconut groves.",
+    undercoverDesc: "South India ki hari-bhari jagah — houseboat, paani aur nariyal ke pedon ke liye famous.",
     category: "Places"
   },
 
   // ==================== SPORTS & GAMES (18 pairs) ====================
   {
     civilian: "Gully Cricket",
-    civilianDesc: "Street cricket with improvised rules like 'one-tip-one-hand' out, running between parked cars.",
+    civilianDesc: "Gali-mohalle ka cricket jahan 'one-tip-one-hand out' hota hai aur khidki todne ka darr rehta hai.",
     undercover: "IPL Match",
-    undercoverDesc: "High-octane T20 professional tournament with stadium floodlights, DJ music, and world stars.",
+    undercoverDesc: "Stadium mein lights, music aur bade players ke saath hone wala dhamakedar T20 cricket tournament.",
     category: "Sports"
   },
   {
     civilian: "Carrom",
-    civilianDesc: "Indoor board game with black and white carrom men, flicking the striker to pocket the Queen.",
+    civilianDesc: "Lakdi ke board par striker maar ke black-white gotiyan aur rani pocket mein daalne wala game.",
     undercover: "Ludo",
-    undercoverDesc: "Four-color board game where players roll a dice hoping for a six to race tokens home.",
+    undercoverDesc: "Chaar rangon wala board game jisme dice pe 6 aane par goti ghar se bahar nikalti hai.",
     category: "Sports"
   },
   {
     civilian: "Kabaddi",
-    civilianDesc: "Contact sport where a raider holds their breath chanting 'kabaddi-kabaddi' to tag defenders.",
+    civilianDesc: "Saans rok kar 'kabaddi-kabaddi' bolte hue doosri team ke player ko chhoo kar wapas aane ka game.",
     undercover: "Kho-Kho",
-    undercoverDesc: "Traditional tag game where chasing players sit in alternate directions waiting for a touch command.",
+    undercoverDesc: "Baithe players ki line mein chhoota-chhooti karke daudne aur pakadne wala game.",
     category: "Sports"
   },
   {
     civilian: "Antakshari",
-    civilianDesc: "Vocal parlor game where two teams sing Bollywood songs starting with the last consonant sung.",
+    civilianDesc: "Gane ka game jisme do team pichhle gaane ke last akshar se naya Bollywood gaana gaati hain.",
     undercover: "Karaoke",
-    undercoverDesc: "Singing into a microphone following scrolling lyrics on screen over pre-recorded background music.",
+    undercoverDesc: "Screen par lyrics padhte hue mic pakad kar music ke upar gaana gaane ka maza.",
     category: "Sports"
   },
   {
     civilian: "Teen Patti",
-    civilianDesc: "Three-card Indian gambling card game played intensely with friends and family during Diwali nights.",
+    civilianDesc: "Teen taash ke patton wala game jo aksar Diwali ki raat doston aur family ke saath khelte hain.",
     undercover: "Rummy",
-    undercoverDesc: "13-card game of skill where players form valid sequences and sets to declare their hand.",
+    undercoverDesc: "13 patton wala dimaag ka card game jisme sequence aur sets bana ke jeetna hota hai.",
     category: "Sports"
   },
   {
     civilian: "Gilli Danda",
-    civilianDesc: "Ancient outdoor game where a short tapered wooden peg is flipped and struck far with a longer stick.",
+    civilianDesc: "Chhoti lakdi ko bade dande se uchhaal ke door maarne wala purana outdoor game.",
     undercover: "Lagori (Pithu)",
-    undercoverDesc: "Street game where one team knocks over a stack of 7 flat stones with a tennis ball and rebuilds it.",
+    undercoverDesc: "7 pattharon ke dher ko ball se gira kar fir se jodna aur maar se bachne wala game.",
     category: "Sports"
   },
   {
     civilian: "Kite Flying (Patang)",
-    civilianDesc: "Flying paper kites during Makar Sankranti, shouting 'Kai Po Che' when cutting an opponent's line.",
+    civilianDesc: "Aasman mein kagaz ki patang udaana aur doosre ki kaatne par 'Kai Po Che' chillana.",
     undercover: "Manja",
-    undercoverDesc: "Glass-coated abrasive cotton string wrapped around a wooden charkhi used to cut rival kites.",
+    undercoverDesc: "Charkhi par lipta tez dhaaga jiska use doosre ki patang kaatne ke liye hota hai.",
     category: "Sports"
   },
   {
     civilian: "Tambola",
-    civilianDesc: "Fun party game of numbers called aloud while players mark off tickets for Early Five and Full House.",
+    civilianDesc: "Ticket par bole gaye number kaat ke 'Early Five' aur 'Full House' jeetne wala party game.",
     undercover: "Housie",
-    undercoverDesc: "Classic club lottery game where players cross out drawn numbers on printed grids for prizes.",
+    undercoverDesc: "Number bolne ke saath card par tick laga kar inaam jeetne wala classic lottery game.",
     category: "Sports"
   },
   {
     civilian: "Kushti (Dangal)",
-    civilianDesc: "Traditional mud wrestling practiced in an akhada, where wrestlers apply clay to their bodies.",
+    civilianDesc: "Mitti ke akhade mein bina gloves ke ki jaane wali desi pahalwani.",
     undercover: "Boxing",
-    undercoverDesc: "Combat sport fought inside a roped canvas ring with padded gloves, punches, and round bells.",
+    undercoverDesc: "Ring ke andar haathon mein bade gloves pehen ke mukke maarne wala sport.",
     category: "Sports"
   },
   {
     civilian: "Chess",
-    civilianDesc: "Strategic 64-square board game originated in India as Chaturanga, played with Kings and Queens.",
+    civilianDesc: "64 khaanon wale board par Raja, Rani aur Sainikon se dimaag lagake khela jane wala game.",
     undercover: "Shatranj",
-    undercoverDesc: "Historical Mughal version of chess played with wazirs and elephants, immortalized in literature.",
+    undercoverDesc: "Purana Raja-Wazir aur haathi-ghode wala board game jo Bharat mein shuru hua tha.",
     category: "Sports"
   },
   {
     civilian: "Badminton",
-    civilianDesc: "Racket sport played with a feathered shuttlecock over a net, hugely popular across Indian clubs.",
+    civilianDesc: "Racket se chidiya (shuttlecock) ko net ke upar maarne wala indoor-outdoor game.",
     undercover: "Tennis",
-    undercoverDesc: "Racket sport played with a bouncy yellow felt ball on grass, clay, or hard courts.",
+    undercoverDesc: "Bade racket se peeli uchhalne wali ball ko court mein maarne wala game.",
     category: "Sports"
   },
   {
     civilian: "Football",
-    civilianDesc: "Eleven-a-side game of kicking a leather ball into goal nets, passionately followed in Bengal and Kerala.",
+    civilianDesc: "11 players ki team wala game jisme pair se ball ko laat maarke goal post mein daalte hain.",
     undercover: "Hockey",
-    undercoverDesc: "India's historic Olympic pride played with curved wooden sticks driving a hard ball on turf.",
+    undercoverDesc: "Mudi hui stick se ball chala ke goal karne wala India ka famous Olympic game.",
     category: "Sports"
   },
   {
     civilian: "Snakes and Ladders",
-    civilianDesc: "Classic moral board game (Moksha Patam) where ladders reward good deeds and snakes punish vices.",
+    civilianDesc: "Saanp-seedhi ka board game jisme seedhi upar le jati hai aur saanp kaat ke neeche gira deta hai.",
     undercover: "Chaupar",
-    undercoverDesc: "Traditional cross-shaped cloth board game played with cowrie shells, famously featured in Mahabharata.",
+    undercoverDesc: "Kaudiyon (shells) se khela jane wala purana kapde ka board game jo Mahabharat mein dikhta hai.",
     category: "Sports"
   },
   {
     civilian: "Tug of War",
-    civilianDesc: "Strength contest where two teams pull opposite ends of a thick rope across a center line.",
+    civilianDesc: "Do team ek moti rassi ko apni taraf kheench kar taqat dikhati hain.",
     undercover: "Arm Wrestling",
-    undercoverDesc: "One-on-one test of forearm power where two competitors lock hands on a table to pin the other.",
+    undercoverDesc: "Panja ladaana — table par kohni rakh ke do log haath milake ek-doosre ko girane ki koshish karte hain.",
     category: "Sports"
   },
   {
     civilian: "Marathon",
-    civilianDesc: "42-kilometer long-distance road race drawing thousands of fitness runners onto city avenues.",
+    civilianDesc: "42 km ki bahut lambi daud jisme hazaaron log sadak par running karte hain.",
     undercover: "Sprint",
-    undercoverDesc: "Explosive 100-meter burst of maximum speed from track starting blocks to the finish line tape.",
+    undercoverDesc: "Sirf 100 meter ki full speed chhoti daud jo kuch hi seconds mein khatam hoti hai.",
     category: "Sports"
   },
   {
     civilian: "Yoga",
-    civilianDesc: "Ancient Indian holistic practice uniting breath, mindfulness, and physical postures (asanas).",
+    civilianDesc: "Saans, dhyaan aur aasan ke saath sharir aur mann ko fit rakhne wali purani Indian practice.",
     undercover: "Gym Workout",
-    undercoverDesc: "Indoor weightlifting, bench presses, and treadmill cardio sessions to build muscle.",
+    undercoverDesc: "Weight uthana, dumbbell aur treadmill karke body aur muscles banane ki exercise.",
     category: "Sports"
   },
   {
     civilian: "Hide and Seek (Chhupan Chhupai)",
-    civilianDesc: "Childhood game where one 'denner' counts to 100 while all other players conceal themselves.",
+    civilianDesc: "Bachpan ka game jisme ek banda aankhein band karke 100 tak ginta hai aur baaki chhup jate hain.",
     undercover: "Lock and Key (Baraf Paani)",
-    undercoverDesc: "Chasing game where touching someone freezes them as ice until a teammate taps to melt them.",
+    undercoverDesc: "Pakdam-pakdai jisme chhoone par banda 'baraf' ban jata hai jab tak dost use chhoo ke na chhuda de.",
     category: "Sports"
   },
   {
     civilian: "Table Tennis",
-    civilianDesc: "Fast-paced paddle sport hitting a lightweight plastic ball over a center net on a green table.",
+    civilianDesc: "Hari table par chhote bat se halki plastic ball ko net ke paar maarne wala tez game.",
     undercover: "Foosball",
-    undercoverDesc: "Table-top game where players twist metal rods mounted with plastic figures to kick a small ball.",
+    undercoverDesc: "Table game jisme rods ghuma kar chhote plastic players se ball ko goal mein maarte hain.",
     category: "Sports"
   },
 
   // ==================== MOVIES & ENTERTAINMENT (18 pairs) ====================
   {
     civilian: "Bollywood",
-    civilianDesc: "Mumbai-based Hindi film industry famous for star-studded musicals, drama, and global fanbase.",
+    civilianDesc: "Mumbai ki Hindi film industry — bade stars, gaane, dance aur masala movies ke liye famous.",
     undercover: "Tollywood",
-    undercoverDesc: "High-octane South Indian Telugu cinema industry celebrated for grand spectacles like RRR and Baahubali.",
+    undercoverDesc: "South India ki Telugu film industry — RRR aur Baahubali jaisi grand movies ke liye famous.",
     category: "Movies"
   },
   {
     civilian: "Amitabh Bachchan",
-    civilianDesc: "The iconic 'Shahenshah' of Indian cinema with a deep baritone voice and legendary film career.",
+    civilianDesc: "Bhaari awaaz aur lambe kad wale Bollywood ke legendary 'Big B' aur 'Shahenshah'.",
     undercover: "Rajinikanth",
-    undercoverDesc: "The revered 'Thalaivar' superstar of Tamil cinema worshipped for stylish spectacles and flips.",
+    undercoverDesc: "South cinema ke superstar 'Thalaivar', jo chashma aur stylish action ke liye famous hain.",
     category: "Movies"
   },
   {
     civilian: "Sholay",
-    civilianDesc: "1975 blockbuster classic featuring Jai-Veeru friendship, Gabbar Singh, and iconic dialogues.",
+    civilianDesc: "Purani blockbuster movie jisme Jai-Veeru ki dosti aur Gabbar Singh ke dialogue sabko yaad hain.",
     undercover: "DDLJ (Dilwale Dulhania Le Jayenge)",
-    undercoverDesc: "Legendary 1995 romantic drama with Raj and Simran in mustard fields and continuous cinema runs.",
+    undercoverDesc: "Superhit romantic movie jisme Raj aur Simran, sarson ke khet aur train wala scene famous hai.",
     category: "Movies"
   },
   {
     civilian: "OTT Platform",
-    civilianDesc: "Streaming digital apps like Netflix and Prime providing on-demand series and web movies on phones.",
+    civilianDesc: "Netflix aur Prime jaise apps jahan phone ya TV par jab man kare movies aur shows dekh sakte hain.",
     undercover: "Doordarshan",
-    undercoverDesc: "India's pioneer public service television broadcaster remembered for Sunday morning Ramayan.",
+    undercoverDesc: "India ka purana sarkari TV channel jahan Sunday subah Ramayan aur Mahabharat aata tha.",
     category: "Movies"
   },
   {
     civilian: "Hero",
-    civilianDesc: "The fearless protagonist who fights injustice, protects family, and wins the heroine's heart.",
+    civilianDesc: "Movie ka main acha kirdar jo buraai se ladta hai aur sabko bachata hai.",
     undercover: "Villain",
-    undercoverDesc: "The ruthless antagonist with evil laughs, sinister henchmen, and master criminal schemes.",
+    undercoverDesc: "Movie ka bura kirdar jo gunde rakhta hai aur buri planning karke hero ko rokta hai.",
     category: "Movies"
   },
   {
     civilian: "Item Song",
-    civilianDesc: "Catchy, energetic dance number with glamorous guest performers added to boost box-office buzz.",
+    civilianDesc: "Full josh aur dance wala catchy gaana jo movie ko hit banane ke liye dala jata hai.",
     undercover: "Romantic Song",
-    undercoverDesc: "Melodious, soulful ballad sung by lead stars against scenic snowy mountain backdrops.",
+    undercoverDesc: "Pyaar bhara slow aur meetha gaana jo aksar hero-heroine barf wale pahadon pe gaate hain.",
     category: "Movies"
   },
   {
     civilian: "Dialogues",
-    civilianDesc: "Punchy, memorable spoken movie lines that fans memorize, quote, and cheer in cinema halls.",
+    civilianDesc: "Filmon ki wo zabardast lines jo fans yaad kar lete hain aur theatre mein taaliyan bajti hain.",
     undercover: "Shayari",
-    undercoverDesc: "Poetic rhyming couplets in Urdu/Hindi capturing deep romance, heartbreak, and philosophy.",
+    undercoverDesc: "Pyaar, dard ya zindagi par likhi hui tukbandi (rhyming) wali khoobsurat do linein.",
     category: "Movies"
   },
   {
     civilian: "Multiplex",
-    civilianDesc: "Modern theater complex inside a shopping mall with multiple screens, recliner seats, and caramel popcorn.",
+    civilianDesc: "Mall ke andar wala naya cinema hall jahan kai screens, comfortable seats aur mehnga popcorn hota hai.",
     undercover: "Single Screen",
-    undercoverDesc: "Historic standalone cinema hall with balcony seating, loud front-row whistling, and samosas.",
+    undercoverDesc: "Purana ek screen wala bada theatre jahan seetiyaan bajti hain aur sasta samosa milta hai.",
     category: "Movies"
   },
   {
     civilian: "Trailer",
-    civilianDesc: "Two to three-minute promotional video highlighting key movie plotlines, explosions, and punchlines.",
+    civilianDesc: "2-3 minute ka video jo movie release hone se pehle story aur main scenes ki jhalak dikhata hai.",
     undercover: "Teaser",
-    undercoverDesc: "Short 45-second mysterious preview giving audience a sneak peek without revealing the story.",
+    undercoverDesc: "Bahut chhota 45-second ka video jo bina story bataye bas excitement badhata hai.",
     category: "Movies"
   },
   {
     civilian: "Stunt Double",
-    civilianDesc: "Trained body double who performs high-risk motorcycle jumps, roof falls, and fiery action scenes.",
+    civilianDesc: "Trained bodyguard jaisa artist jo hero ki jagah khatarnaak jump, fight aur aag wale scenes karta hai.",
     undercover: "Actor",
-    undercoverDesc: "The star who delivers the dialogues, emotions, and expressions on the camera screen.",
+    undercoverDesc: "Asli star jo camera ke saamne dialogue bolta hai aur acting karke dikhata hai.",
     category: "Movies"
   },
   {
     civilian: "Comedy Movie",
-    civilianDesc: "Lighthearted film full of slapstick humor, misunderstandings, and hilarious confusion like Hera Pheri.",
+    civilianDesc: "Hansa-hansa kar pet dard kar dene wali film, jaise Hera Pheri aur Dhamal.",
     undercover: "Thriller Movie",
-    undercoverDesc: "Edge-of-the-seat suspense film packed with twists, detective clues, and shocking revelations.",
+    undercoverDesc: "Suspense aur twist se bhari film jisme aakhir tak pata nahi chalta aage kya hoga.",
     category: "Movies"
   },
   {
     civilian: "Filmfare Award",
-    civilianDesc: "Prestigious annual Black Lady trophy awarded to celebrate outstanding excellence in Indian films.",
+    civilianDesc: "Bollywood ka famous kaali murti wala award jo best acting aur movies ko milta hai.",
     undercover: "National Award",
-    undercoverDesc: "India's highest official government film honor conferred directly by the President of India.",
+    undercoverDesc: "India sarkar ka sabse bada film award jo President ke haathon diya jata hai.",
     category: "Movies"
   },
   {
     civilian: "Standup Comedy",
-    civilianDesc: "Live solo stage performance with a comedian holding a microphone sharing relatable observational jokes.",
+    civilianDesc: "Stage par ek comedian mic pakad ke apni life aur daily baaton par funny jokes sunata hai.",
     undercover: "Kavi Sammelan",
-    undercoverDesc: "Traditional gathering of poets reciting humorous (Hasya) and emotional verses on stage.",
+    undercoverDesc: "Stage par kavi baith kar hassi aur dil ko chhoone wali kavitaein sunate hain.",
     category: "Movies"
   },
   {
     civilian: "Daily Soap",
-    civilianDesc: "Long-running prime-time TV family serials with dramatic background music and multi-angle zoom-ins.",
+    civilianDesc: "TV par roz aane wala family serial jisme saas-bahu drama aur baar-baar face zoom hota hai.",
     undercover: "Web Series",
-    undercoverDesc: "Short multi-episode seasonal show released online with gritty storylines and modern themes.",
+    undercoverDesc: "Online release hone wala naya seasonal show jisme kam episodes aur strong story hoti hai.",
     category: "Movies"
   },
   {
     civilian: "Director",
-    civilianDesc: "The creative captain on film set who guides actors, approves camera shots, and shapes the story.",
+    civilianDesc: "Movie ka captain jo set par actors ko batata hai kaise acting karni hai aur camera kaise lagana hai.",
     undercover: "Producer",
-    undercoverDesc: "The business visionary who finances the film budget, manages logistics, and coordinates distribution.",
+    undercoverDesc: "Wo insaan jo movie mein paisa lagata hai aur release aur budget sambhalta hai.",
     category: "Movies"
   },
   {
     civilian: "Shah Rukh Khan",
-    civilianDesc: "The 'King Khan' and 'Badshah of Bollywood', globally famous for his signature open-arms pose.",
+    civilianDesc: "Bollywood ke 'King Khan' jo dono haath phaila ke romantic pose dene ke liye famous hain.",
     undercover: "Salman Khan",
-    undercoverDesc: "The beloved 'Bhaijaan' of Bollywood known for blockbuster Eid releases, action, and charity.",
+    undercoverDesc: "Bollywood ke 'Bhaijaan' jo Eid ki action movies aur bracelet ke liye famous hain.",
     category: "Movies"
   },
   {
     civilian: "Karan Johar",
-    civilianDesc: "Renowned filmmaker behind grand romantic family sagas, stylish sets, and celebrity chat shows.",
+    civilianDesc: "Bade romantic family drama, stylish kapde aur talk shows ke liye famous filmmaker.",
     undercover: "Anurag Kashyap",
-    undercoverDesc: "Independent filmmaker known for raw, gritty, realistic crime dramas like Gangs of Wasseypur.",
+    undercoverDesc: "Gangs of Wasseypur jaisi real, teekhi aur crime wali movies banane wale director.",
     category: "Movies"
   },
   {
     civilian: "Biopic",
-    civilianDesc: "Movie dramatizing the real-life struggles, achievements, and legacy of a historical hero or athlete.",
+    civilianDesc: "Kisi asli insaan (jaise player ya leader) ki sachhi zindagi par bani hui movie.",
     undercover: "Documentary",
-    undercoverDesc: "Non-fiction educational film featuring real interviews and authentic archival footage.",
+    undercoverDesc: "Asli interviews aur real videos wali knowledge movie, jisme actors ki acting nahi hoti.",
     category: "Movies"
   },
 
   // ==================== ANIMALS & NATURE (15 pairs) ====================
   {
     civilian: "Bengal Tiger",
-    civilianDesc: "India's national animal: magnificent striped apex predator roaming the forests of Ranthambore.",
+    civilianDesc: "India ka national animal — dhariyon (stripes) wala khatarnak sher jaisa jungli janwar.",
     undercover: "Asiatic Lion",
-    undercoverDesc: "Majestic maned king of the jungle found exclusively in the Gir forest sanctuary of Gujarat.",
+    undercoverDesc: "Lambe baalon wala jungle ka raja, jo India mein sirf Gujarat ke Gir jungle mein milta hai.",
     category: "Animals"
   },
   {
     civilian: "Indian Elephant",
-    civilianDesc: "Gentle giant with smaller ears and trunk, revered during temple festivals in South India.",
+    civilianDesc: "Bada aur samajhdar haathi jiske kaan thode chhote hote hain, mandiron mein bhi dikhta hai.",
     undercover: "African Elephant",
-    undercoverDesc: "Enormous wild elephant species with massive fan-like ears and prominent curved tusks.",
+    undercoverDesc: "Duniya ka sabse bada haathi jiske kaan bahut bade aur daant lambe-mude hote hain.",
     category: "Animals"
   },
   {
     civilian: "Cobra",
-    civilianDesc: "Venomous hooded snake revered on Nag Panchami, displaying a spectacled mark when raising its head.",
+    civilianDesc: "Phun uthane wala zehreela saamp, jiske sir ke peeche chashme jaisa nishaan hota hai.",
     undercover: "Viper",
-    undercoverDesc: "Stocky venomous snake with triangular head and zig-zag skin patterns blending into dry brush.",
+    undercoverDesc: "Mota aur zehreela saamp jo ghaas aur patthon mein chhup ke baitha rehta hai.",
     category: "Animals"
   },
   {
     civilian: "Peacock",
-    civilianDesc: "India's breathtaking national bird with iridescent blue plumage dancing when monsoon clouds gather.",
+    civilianDesc: "India ka national bird jo baarish ke mausam mein rang-birange pankh phaila ke naachta hai.",
     undercover: "Hornbill",
-    undercoverDesc: "Large rainforest bird with a distinctive curved bill and casque celebrated in Nagaland festivals.",
+    undercoverDesc: "Jungle ka bada pakshi jiski chonch bahut lambi aur mudi hoti hai, Nagaland mein famous hai.",
     category: "Animals"
   },
   {
     civilian: "Langur",
-    civilianDesc: "Long-tailed gray monkey with black face often found in temple courtyards and forests.",
+    civilianDesc: "Lambe poonch wala grey bandar jiska chehra kaala hota hai, aksar ped aur mandir par dikhta hai.",
     undercover: "Rhesus Macaque",
-    undercoverDesc: "Brown, cheeky urban monkey known for snatching snacks and frolicking on rooftops.",
+    undercoverDesc: "Bhoora aur shararti bandar jo chhaton par ghoomta hai aur khana chheen leta hai.",
     category: "Animals"
   },
   {
     civilian: "Street Dog (Desi Dog)",
-    civilianDesc: "Loyal, hardy indigenous indie dog resting in shaded alleys and guarding neighborhoods at night.",
+    civilianDesc: "Gali ka wafadar kutta jo dhoop-chhaon mein sota hai aur raat ko mohalle ki rakhwali karta hai.",
     undercover: "Golden Retriever",
-    undercoverDesc: "Friendly long-haired pet breed loved for playful fetching and gentle family temperament.",
+    undercoverDesc: "Lambe golden baalon wala pyaara aur friendly pet dog jo khelne ka shaukeen hota hai.",
     category: "Animals"
   },
   {
     civilian: "Indian Rhinoceros",
-    civilianDesc: "Armored-plated one-horned prehistoric-looking giant grazing in the grasslands of Kaziranga.",
+    civilianDesc: "Moti skin aur naak par ek seeng wala bhaari janwar jo Assam ke jungle mein rehta hai.",
     undercover: "Hippopotamus",
-    undercoverDesc: "Heavy semi-aquatic African mammal that spends days submerged in rivers and mud pools.",
+    undercoverDesc: "Bahut mota aur bhaari janwar jo zyada waqt paani aur keechad mein dooba rehta hai.",
     category: "Animals"
   },
   {
     civilian: "Cow",
-    civilianDesc: "Sacred, gentle animal honored in Indian households, producing pure milk, ghee, and butter.",
+    civilianDesc: "Gharon mein pooji jane wali shant gai, jo doodh, ghee aur makkhan deti hai.",
     undercover: "Buffalo",
-    undercoverDesc: "Hardy dark bovine with curved horns producing rich high-fat milk popular for creamy tea and sweets.",
+    undercoverDesc: "Kaali rang ki majboot bhains jo gaadha aur malai wala doodh deti hai.",
     category: "Animals"
   },
   {
     civilian: "Camel",
-    civilianDesc: "Ship of the desert with single hump, adapted to transport goods across Thar desert dunes.",
+    civilianDesc: "Registaan ka jahaj — peeth par koonbad (hump) wala oont jo ret mein aaram se chalta hai.",
     undercover: "Horse",
-    undercoverDesc: "Fast, elegant galloping steed decorated with marigold garlands for marriage baraat processions.",
+    undercoverDesc: "Tez daudne wala ghoda jo aksar shaadi ki baraat mein dulhe ko bithane ke kaam aata hai.",
     category: "Animals"
   },
   {
     civilian: "Crow",
-    civilianDesc: "Clever black bird cawing from balcony railings, fed first before meals in ancestral rituals.",
+    civilianDesc: "Kaala aur chalaak pakshi jo balcony pe baith ke 'kaaw-kaaw' karta hai.",
     undercover: "Pigeon (Kabootar)",
-    undercoverDesc: "City bird that roosts on AC units and window ledges, gathering in flocks at grain feeding spots.",
+    undercoverDesc: "Shehar ka pakshi jo AC aur khidki par baithta hai aur daana chugne jhund mein aata hai.",
     category: "Animals"
   },
   {
     civilian: "Mongoose (Nevla)",
-    civilianDesc: "Agile, furry small carnivore famous in folklore for lightning-fast battles against venomous snakes.",
+    civilianDesc: "Tez aur chhota janwar jo kahaniyon mein zehreele saamp se ladne ke liye famous hai.",
     undercover: "Squirrel (Gilahri)",
-    undercoverDesc: "Quick striped rodent with three marks on its back attributed to Lord Rama's blessing.",
+    undercoverDesc: "Pedon par daudne wali chhoti gilahri jiske peeth par teen dhariyan (lines) hoti hain.",
     category: "Animals"
   },
   {
     civilian: "Parrot (Tota)",
-    civilianDesc: "Bright green bird with red curved beak and ringed neck, mimicking human words and eating green chilies.",
+    civilianDesc: "Hara pakshi jiski lal mudi chonch hoti hai, hari mirch khata hai aur insaanon ki nakal karta hai.",
     undercover: "Myna",
-    undercoverDesc: "Common brownish bird with bright yellow eye patches and loud whistling calls in gardens.",
+    undercoverDesc: "Bhoore rang ka chhota pakshi jiski aankh ke paas peela nishaan hota hai aur tez bolta hai.",
     category: "Animals"
   },
   {
     civilian: "Goat (Bakri)",
-    civilianDesc: "Agile small farm animal browsing leaves and shrubs, producing nutritious milk and cheese.",
+    civilianDesc: "Patte khane wali chhoti aur tez paaltu bakri jo doodh deti hai.",
     undercover: "Sheep (Bhed)",
-    undercoverDesc: "Woolly grazing herbivore that moves in obedient herds producing natural fleece for shawls.",
+    undercoverDesc: "Jism par ghani oon (wool) wala shant janwar jo jhund mein ghaas charta hai.",
     category: "Animals"
   },
   {
     civilian: "Gharial",
-    civilianDesc: "Critically endangered Indian crocodilian with an elongated thin snout used to catch river fish.",
+    civilianDesc: "Bahut patli aur lambi naak wala magarmachh jo nadi mein machhliyan pakadta hai.",
     undercover: "Mugger Crocodile",
-    undercoverDesc: "Broad-snouted marsh crocodile basking on muddy riverbanks and swimming in freshwater lakes.",
+    undercoverDesc: "Chaudi mooh wala mota magarmachh jo jheel ya nadi ke kinare dhoop sekhta hai.",
     category: "Animals"
   },
   {
     civilian: "Firefly (Jugnu)",
-    civilianDesc: "Magical nocturnal beetle flashing bioluminescent yellow-green light across dark village trees.",
+    civilianDesc: "Chhota keeda jo raat ke andhere mein peeli-hari light ki tarah chamakta hai.",
     undercover: "Butterfly (Titli)",
-    undercoverDesc: "Colorful winged insect fluttering gently between blooming garden flowers during sunny days.",
+    undercoverDesc: "Rang-birange pankhon wali sundar titli jo din mein phoolon par udti hai.",
     category: "Animals"
   }
 ];

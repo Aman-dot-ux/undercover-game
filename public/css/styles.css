@@ -351,6 +351,28 @@ body::after {
   box-shadow: 0 2px 0 rgba(76, 29, 149, 0.4) !important;
 }
 
+/* Fix white-on-white ghost button inside white cards */
+.card .btn-ghost,
+.card .btn-ghost-game {
+  background: #f5f3ff;
+  border: 2.5px solid #c4b5fd;
+  color: #581c87;
+  box-shadow: 0 4px 0 #a78bfa;
+  text-shadow: none;
+}
+
+.card .btn-ghost:not(:disabled):hover,
+.card .btn-ghost-game:not(:disabled):hover {
+  background: #ede9fe;
+  border-color: #a78bfa;
+  box-shadow: 0 6px 0 #8b5cf6;
+}
+
+.card .btn-ghost:active,
+.card .btn-ghost-game:active {
+  box-shadow: 0 2px 0 #a78bfa !important;
+}
+
 /* Outline Buttons (e.g. Ready toggle) */
 .btn-outline {
   background: #ffffff;
@@ -966,6 +988,19 @@ body::after {
   border: 1.5px solid rgba(255, 255, 255, 0.3);
   border-radius: var(--radius-pill);
   margin-bottom: 14px;
+}
+
+.card .btn-leave {
+  background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #991b1b;
+  text-shadow: 0 1px 1px rgba(127, 29, 29, 0.6);
+}
+
+.card .btn-leave:not(:disabled):hover {
+  background: linear-gradient(180deg, #fca5a5 0%, #ef4444 100%);
+  box-shadow: 0 6px 0 #991b1b;
 }
 
 .btn-leave {
@@ -1986,28 +2021,29 @@ body::after {
 /* ==================== TOAST NOTIFICATIONS ==================== */
 .toast-container {
   position: fixed;
-  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  top: calc(70px + env(safe-area-inset-top, 0px));
+  bottom: auto;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   z-index: 2200;
-  width: 90%;
-  max-width: 420px;
+  width: min(92vw, 420px);
   pointer-events: none;
 }
 
 .toast {
   background: #ffffff;
   border: 3px solid #8b5cf6;
-  border-radius: var(--radius-pill);
-  padding: 14px 22px;
-  box-shadow: 0 12px 28px rgba(76, 29, 149, 0.35);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  box-shadow: 0 10px 24px rgba(76, 29, 149, 0.35);
   font-family: var(--font-game);
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: #1e1b4b;
+  text-align: center;
   animation: popIn 0.25s ease-out;
 }
 
@@ -2571,31 +2607,50 @@ body::after {
 
 /* ==================== MOBILE SCREEN RESPONSIVE STYLING ==================== */
 @media (max-width: 640px) {
+  /* Prevent navbar overflow across 320px-640px phones */
   .top-nav {
-    padding: calc(8px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 8px calc(12px + env(safe-area-inset-left, 0px));
+    padding: calc(8px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) 8px calc(10px + env(safe-area-inset-left, 0px));
     gap: 6px;
+    overflow: hidden;
+  }
+
+  .brand {
+    gap: 6px;
+    min-width: 0;
+    flex-shrink: 1;
   }
 
   .brand .logo-icon {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
+    flex-shrink: 0;
   }
 
   .brand .logo-text {
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* In a room on mobile, show mask icon + full room controls with zero clipping */
+  .top-nav:has(#room-badge:not(.hidden)) .logo-text {
+    display: none;
   }
 
   .nav-controls {
     gap: 6px;
+    flex-shrink: 0;
+    min-width: 0;
   }
 
   .room-pill {
     padding: 4px 10px;
-    gap: 5px;
+    gap: 4px;
+    min-height: 36px;
+    flex-shrink: 0;
   }
 
   .room-pill .label {
-    font-size: 0.65rem;
+    display: none;
   }
 
   .room-pill .code {
@@ -2611,10 +2666,12 @@ body::after {
     font-size: 1.05rem;
   }
 
-  /* On small phones, hide voice pill text in top nav to save space, keeping big icon */
+  /* Floating mic widget handles mobile voice toggle; compact header voice pill */
   .btn-voice-pill {
-    padding: 5px 10px;
+    padding: 4px 8px;
+    min-width: 44px;
     min-height: 44px;
+    justify-content: center;
     display: inline-flex;
     align-items: center;
   }
@@ -2623,24 +2680,286 @@ body::after {
     display: none;
   }
 
+  /* Give cards more horizontal room on phones */
+  .content-area {
+    padding: 12px 10px;
+  }
+
+  .card {
+    padding: 18px 14px;
+    border-radius: 22px;
+    margin-bottom: 14px;
+  }
+
+  .card-header {
+    margin-bottom: 14px;
+  }
+
+  .card-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .card-header p {
+    font-size: 0.88rem;
+  }
+
+  /* Stack Lobby "Connected Players" header cleanly */
+  .player-list-card .card-header.flex-between {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .player-list-card .card-header h3 {
+    font-size: 1.15rem;
+  }
+
+  .tag-warn {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Prevent lobby player rows from overflowing card borders */
+  .player-item {
+    padding: 10px 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .player-left {
+    gap: 10px;
+    min-width: 0;
+    flex: 1 1 190px;
+  }
+
+  .player-left .avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+
+  .player-name {
+    font-size: 0.98rem;
+    overflow-wrap: break-word;
+  }
+
+  .player-badges {
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    padding: 3px 9px;
+  }
+
+  .btn-kick {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  /* Stack lobby action bar buttons cleanly */
+  .action-bar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .action-bar .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 0.98rem;
+  }
+
+  /* Compact code display */
+  .code-text {
+    font-size: 2.3rem;
+    letter-spacing: 5px;
+  }
+
+  .lobby-stats {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+
+  .stat-pill {
+    font-size: 0.82rem;
+    padding: 5px 12px;
+  }
+
+  /* In-game bars wrap cleanly */
+  .game-status-bar {
+    padding: 10px 14px;
+    border-radius: 18px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .status-left {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .in-game-host-bar {
+    flex-direction: column;
+    border-radius: 18px;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .host-action-buttons {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .host-action-buttons .btn {
+    flex: 1 1 120px;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .in-game-player-bar {
+    padding: 6px 12px;
+  }
+
+  .in-game-player-bar .btn-leave {
+    min-height: 44px;
+  }
+
+  /* Secret flip card scales smoothly on small phones */
+  .secret-card-container {
+    height: clamp(320px, 52dvh, 370px);
+    max-width: 100%;
+  }
+
+  .card-face {
+    padding: 18px 14px;
+  }
+
+  .word-reveal-box {
+    padding: 10px 16px;
+  }
+
+  .revealed-word {
+    font-size: clamp(1.45rem, 7.5vw, 2.2rem);
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+  }
+
+  .role-desc,
+  .word-desc {
+    font-size: 0.85rem;
+  }
+
+  /* Clues & game over lists fit narrow widths */
+  .clue-item {
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+  }
+
+  .clue-author {
+    min-width: 0;
+    font-size: 0.88rem;
+  }
+
+  .clue-text {
+    font-size: 0.96rem;
+  }
+
+  .discussion-hero {
+    padding: 20px 14px;
+  }
+
+  .ribbon-banner {
+    padding: 8px 20px;
+    max-width: calc(100% - 36px);
+  }
+
+  .ribbon-banner::before {
+    left: -16px;
+    border-width: 13px 16px 13px 0;
+  }
+
+  .ribbon-banner::after {
+    right: -16px;
+    border-width: 13px 0 13px 16px;
+  }
+
+  #victory-team-title {
+    font-size: clamp(1.45rem, 6.5vw, 2rem);
+  }
+
+  .word-pair-pill {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 14px;
+    border-radius: 16px;
+  }
+
+  .word-pair-pill strong {
+    font-size: clamp(1.05rem, 4.8vw, 1.35rem);
+    overflow-wrap: anywhere;
+  }
+
+  .final-role-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .input-field {
+    padding: 12px 16px;
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .select-field {
+    padding: 12px 38px 12px 14px;
+    background-position: right 12px center;
+    background-size: 18px;
+    text-overflow: ellipsis;
+  }
+
+  .room-code-input {
+    font-size: 1.75rem;
+    letter-spacing: 6px;
+  }
+
   .floating-chat-widget {
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    left: calc(14px + env(safe-area-inset-left, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    left: calc(12px + env(safe-area-inset-left, 0px));
   }
 
   .btn-floating-chat {
-    padding: 10px 16px;
+    padding: 10px 14px;
     font-size: 0.85rem;
     min-height: 44px;
   }
 
   .floating-voice-widget {
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    right: calc(14px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
   }
 
   .btn-floating-voice {
-    padding: 10px 16px;
+    padding: 10px 14px;
     font-size: 0.85rem;
     min-height: 44px;
   }
@@ -2651,12 +2970,44 @@ body::after {
   }
 }
 
+@media (max-width: 480px) {
+  /* Stack 2-column form selects on phones so labels never truncate */
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .btn-lg {
+    padding: 12px 18px;
+    font-size: 0.98rem;
+  }
+
+  .hero-section {
+    padding: 14px 8px 12px;
+  }
+
+  .hero-badge {
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    letter-spacing: 1px;
+  }
+}
+
 @media (max-width: 360px) {
+  .top-nav {
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 6px 8px;
+    gap: 4px;
+  }
+
+  .nav-controls {
+    gap: 4px;
+  }
+
   .btn-floating-chat,
   .btn-floating-voice {
     padding: 10px 12px;
     font-size: 0.78rem;
-    gap: 6px;
+    gap: 5px;
   }
 }
 

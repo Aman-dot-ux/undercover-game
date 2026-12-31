@@ -4,7 +4,7 @@
  * real-time WebSocket communication for party multiplayer.
  */
 
-const CACHE_NAME = 'undercover-pwa-v1.3';
+const CACHE_NAME = 'undercover-pwa-v1.4';
 
 const STATIC_SHELL_ASSETS = [
   '/',

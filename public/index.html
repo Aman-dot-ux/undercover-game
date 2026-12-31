@@ -343,6 +343,7 @@
                 <!-- Card Back (Secret Word) -->
                 <div class="card-face card-back">
                   <div class="card-back-badge" id="player-role-badge">CIVILIAN</div>
+                  <img id="player-word-image" class="word-cutout-img hidden" width="96" height="96" decoding="async" alt="">
                   <div class="word-reveal-box">
                     <span class="secret-label">YOUR WORD</span>
                     <h2 id="player-secret-word" class="revealed-word">------</h2>
@@ -506,11 +507,17 @@
               <div class="secret-words-reveal card">
                 <div class="word-pair-pill">
                   <span class="role-tag civ">Civilians Word:</span>
-                  <strong id="final-civ-word">---</strong>
+                  <div class="word-pair-value">
+                    <img id="final-civ-img" class="word-cutout-thumb hidden" width="44" height="44" loading="lazy" decoding="async" alt="">
+                    <strong id="final-civ-word">---</strong>
+                  </div>
                 </div>
                 <div class="word-pair-pill">
                   <span class="role-tag und">Undercover Word:</span>
-                  <strong id="final-und-word">---</strong>
+                  <div class="word-pair-value">
+                    <img id="final-und-img" class="word-cutout-thumb hidden" width="44" height="44" loading="lazy" decoding="async" alt="">
+                    <strong id="final-und-word">---</strong>
+                  </div>
                 </div>
               </div>
 

@@ -183,6 +183,21 @@ class GameUI {
       wordEl.textContent = privateState.word || '------';
     }
 
+    const wordImgEl = document.getElementById('player-word-image');
+    if (wordImgEl) {
+      if (privateState.image) {
+        wordImgEl.onerror = () => {
+          wordImgEl.classList.add('hidden');
+        };
+        wordImgEl.src = privateState.image;
+        wordImgEl.alt = privateState.word || 'Secret word';
+        wordImgEl.classList.remove('hidden');
+      } else {
+        wordImgEl.removeAttribute('src');
+        wordImgEl.classList.add('hidden');
+      }
+    }
+
     const wordDescEl = document.getElementById('player-word-description');
     if (wordDescEl) {
       wordDescEl.textContent = privateState.description || 'Give subtle clues without saying this word!';
@@ -741,6 +756,30 @@ class GameUI {
     if (state.revealedWordPair) {
       if (civWordEl) civWordEl.textContent = state.revealedWordPair.civilian;
       if (undWordEl) undWordEl.textContent = state.revealedWordPair.undercover;
+
+      const civImgEl = document.getElementById('final-civ-img');
+      if (civImgEl) {
+        if (state.revealedWordPair.civilianImg) {
+          civImgEl.onerror = () => civImgEl.classList.add('hidden');
+          civImgEl.src = state.revealedWordPair.civilianImg;
+          civImgEl.alt = state.revealedWordPair.civilian;
+          civImgEl.classList.remove('hidden');
+        } else {
+          civImgEl.classList.add('hidden');
+        }
+      }
+
+      const undImgEl = document.getElementById('final-und-img');
+      if (undImgEl) {
+        if (state.revealedWordPair.undercoverImg) {
+          undImgEl.onerror = () => undImgEl.classList.add('hidden');
+          undImgEl.src = state.revealedWordPair.undercoverImg;
+          undImgEl.alt = state.revealedWordPair.undercover;
+          undImgEl.classList.remove('hidden');
+        } else {
+          undImgEl.classList.add('hidden');
+        }
+      }
     }
 
     // Final Player Roles Grid
@@ -750,12 +789,16 @@ class GameUI {
         const row = document.createElement('div');
         row.className = 'final-role-row';
         const isUnd = p.role === 'undercover';
+        const safeImg = p.image ? `<img class="word-cutout-thumb" src="${this.escapeHtml(p.image)}" alt="${this.escapeHtml(p.word)}" width="44" height="44" loading="lazy" decoding="async" onerror="this.style.display='none'">` : '';
 
         row.innerHTML = `
-          <div>
-            <strong>${this.escapeHtml(p.nickname)}</strong>
-            <div style="font-size:0.8rem; color:var(--text-secondary);">Word: "${this.escapeHtml(p.word)}"</div>
-            ${p.description ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">${this.escapeHtml(p.description)}</div>` : ''}
+          <div class="final-role-info">
+            ${safeImg}
+            <div>
+              <strong>${this.escapeHtml(p.nickname)}</strong>
+              <div style="font-size:0.8rem; color:var(--text-secondary);">Word: "${this.escapeHtml(p.word)}"</div>
+              ${p.description ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">${this.escapeHtml(p.description)}</div>` : ''}
+            </div>
           </div>
           <span class="role-reveal-pill ${isUnd ? 'undercover' : 'civilian'}">
             ${isUnd ? 'UNDERCOVER' : 'CIVILIAN'}

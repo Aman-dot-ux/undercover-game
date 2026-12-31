@@ -1096,7 +1096,7 @@ body::after {
   width: 100%;
   max-width: 390px;
   margin: 14px auto;
-  height: 360px;
+  height: 430px;
 }
 
 .secret-card {
@@ -1194,20 +1194,59 @@ body::after {
 
 .card-back-badge {
   display: inline-block;
-  padding: 6px 20px;
+  padding: 5px 18px;
   border-radius: var(--radius-pill);
   font-family: var(--font-game);
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 1.5px;
   border: 2.5px solid #ffffff;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  margin-bottom: 16px;
+  margin-bottom: 10px;
+}
+
+/* Crisp die-cut WebP word cutout sticker */
+.word-cutout-img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 3.5px solid #ffffff;
+  background: #f5f3ff;
+  box-shadow: 0 6px 16px rgba(88, 28, 135, 0.25), 0 0 0 2px #ddd6fe;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.word-cutout-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2.5px solid #ffffff;
+  background: #f5f3ff;
+  box-shadow: 0 3px 8px rgba(88, 28, 135, 0.2), 0 0 0 1.5px #ddd6fe;
+  flex-shrink: 0;
+}
+
+.word-pair-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.final-role-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 180px;
+  text-align: left;
 }
 
 .word-reveal-box {
-  margin: 6px 0 16px;
-  padding: 14px 28px;
+  margin: 4px 0 10px;
+  padding: 10px 20px;
   background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
   border: 3px solid #ffffff;
   border-radius: var(--radius-pill);
@@ -2844,8 +2883,14 @@ body::after {
 
   /* Secret flip card scales smoothly on small phones */
   .secret-card-container {
-    height: clamp(320px, 52dvh, 370px);
+    height: clamp(390px, 60dvh, 440px);
     max-width: 100%;
+  }
+
+  .word-cutout-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
   }
 
   .card-face {

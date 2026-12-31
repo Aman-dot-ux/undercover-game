@@ -818,6 +818,20 @@ export const WORD_PAIRS = [
 export const CATEGORIES = ["Random", "Food", "Objects", "Places", "Sports", "Movies", "Animals", "Mixed"];
 
 /**
+ * Convert a word string to its local WebP cutout filename slug.
+ */
+export function getWordImagePath(word) {
+  if (!word) return null;
+  const slug = String(word)
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return slug ? `/images/words/${slug}.webp` : null;
+}
+
+/**
  * Get a random word pair, optionally filtered by category.
  * If the category is Random or Mixed, picks from all pairs.
  */
@@ -839,11 +853,15 @@ export function getRandomWordPair(category = "Random", usedPairs = new Set()) {
 
   // Randomly swap civilian and undercover roles so either word can be civilian
   const shouldSwap = Math.random() < 0.5;
+  const civilian = shouldSwap ? selected.undercover : selected.civilian;
+  const undercover = shouldSwap ? selected.civilian : selected.undercover;
   return {
-    civilian: shouldSwap ? selected.undercover : selected.civilian,
+    civilian,
     civilianDesc: shouldSwap ? selected.undercoverDesc : selected.civilianDesc,
-    undercover: shouldSwap ? selected.civilian : selected.undercover,
+    civilianImg: getWordImagePath(civilian),
+    undercover,
     undercoverDesc: shouldSwap ? selected.civilianDesc : selected.undercoverDesc,
+    undercoverImg: getWordImagePath(undercover),
     category: selected.category,
     pairId: `${selected.civilian}:${selected.undercover}`
   };

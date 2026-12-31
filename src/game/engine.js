@@ -95,12 +95,14 @@ export class GameEngine {
       const role = shuffledRoles[idx];
       const word = role === 'undercover' ? this.wordPair.undercover : this.wordPair.civilian;
       const description = role === 'undercover' ? this.wordPair.undercoverDesc : this.wordPair.civilianDesc;
+      const image = role === 'undercover' ? this.wordPair.undercoverImg : this.wordPair.civilianImg;
       return {
         id: p.id,
         nickname: p.nickname,
         role,
         word,
         description,
+        image,
         isAlive: true,
         readyForClues: false
       };
@@ -458,7 +460,8 @@ export class GameEngine {
         nickname: p.nickname,
         role: p.role,
         word: p.word,
-        description: p.description
+        description: p.description,
+        image: p.image || null
       })) : null,
       revealedWordPair: this.phase === PHASES.GAME_OVER ? this.wordPair : null,
       roundSummary: this.roundSummary,
@@ -479,6 +482,7 @@ export class GameEngine {
       role: player.role,
       word: player.word,
       description: player.description,
+      image: player.image || null,
       isAlive: player.isAlive,
       readyForClues: player.readyForClues
     };

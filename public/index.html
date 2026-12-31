@@ -104,7 +104,11 @@
                   <option value="3">3 Players</option>
                   <option value="4">4 Players</option>
                   <option value="5">5 Players</option>
-                  <option value="6" selected>6 Players</option>
+                  <option value="6">6 Players</option>
+                  <option value="7">7 Players</option>
+                  <option value="8">8 Players</option>
+                  <option value="9">9 Players</option>
+                  <option value="10" selected>10 Players</option>
                 </select>
               </div>
 
@@ -112,7 +116,8 @@
                 <label for="create-undercover-count">Undercovers</label>
                 <select id="create-undercover-count" class="input-field select-field">
                   <option value="1" selected>1 Undercover</option>
-                  <option value="2">2 Undercovers (5-6p)</option>
+                  <option value="2">2 Undercovers (5-10p)</option>
+                  <option value="3">3 Undercovers (7-10p)</option>
                 </select>
               </div>
             </div>
@@ -198,7 +203,7 @@
             <div class="lobby-stats">
               <div class="stat-pill">
                 <span class="stat-label">Players:</span>
-                <span id="lobby-player-count" class="stat-val">1/6</span>
+                <span id="lobby-player-count" class="stat-val">1/10</span>
               </div>
               <div class="stat-pill">
                 <span class="stat-label">Category:</span>
@@ -258,6 +263,7 @@
                 <select id="lobby-setting-undercover" class="input-field select-sm">
                   <option value="1">1 Undercover</option>
                   <option value="2">2 Undercovers</option>
+                  <option value="3">3 Undercovers</option>
                 </select>
               </div>
             </div>
@@ -578,6 +584,54 @@
 
     <!-- Dedicated WebRTC Audio Tracks Container (Mobile Compatible) -->
     <div id="livekit-audio-elements" style="display:none;" aria-hidden="true"></div>
+
+    <!-- Mobile-Optimized Floating Room Chat Action Button (Bottom Left) -->
+    <div id="floating-chat-widget" class="floating-chat-widget hidden">
+      <button id="btn-chat-toggle" class="btn-floating-chat" aria-label="Open Room Chat" title="Open Room Chat">
+        <span class="floating-chat-icon">💬</span>
+        <span class="floating-chat-text">CHAT</span>
+        <span id="chat-unread-badge" class="chat-unread-badge hidden">0</span>
+      </button>
+    </div>
+
+    <!-- Always-On Room Chat Drawer -->
+    <div id="chat-backdrop" class="chat-backdrop hidden" aria-hidden="true"></div>
+    <aside id="chat-drawer" class="chat-drawer hidden" role="dialog" aria-label="Room Chat">
+      <div class="chat-drawer-header">
+        <div class="chat-header-title">
+          <span class="chat-header-icon">💬</span>
+          <div>
+            <h3>Room Chat</h3>
+            <span class="chat-header-sub">Everyone can message anytime</span>
+          </div>
+        </div>
+        <button id="btn-chat-close" class="btn-icon chat-close-btn" aria-label="Close Chat" title="Close Chat">✕</button>
+      </div>
+
+      <div class="chat-messages-wrap">
+        <div id="chat-messages" class="chat-messages" aria-live="polite">
+          <div id="chat-empty-state" class="chat-empty-state">No messages yet. Say hi to the room!</div>
+        </div>
+        <button id="chat-scroll-bottom-btn" class="chat-scroll-bottom-btn hidden" type="button">
+          ↓ New messages
+        </button>
+      </div>
+
+      <form id="form-chat-send" class="chat-input-bar">
+        <input
+          type="text"
+          id="chat-input"
+          class="input-field chat-input"
+          placeholder="Type a message..."
+          maxlength="200"
+          autocomplete="off"
+          enterkeyhint="send"
+        >
+        <button type="submit" id="btn-chat-send" class="btn btn-primary chat-send-btn" aria-label="Send Message">
+          Send
+        </button>
+      </form>
+    </aside>
 
     <!-- Mobile-Optimized Floating Voice Mic Action Button -->
     <div id="floating-voice-widget" class="floating-voice-widget hidden">

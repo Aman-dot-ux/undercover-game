@@ -30,17 +30,20 @@ export function validateNickname(nickname, existingPlayers = []) {
 }
 
 export function validateRoomSettings(settings = {}) {
-  const maxPlayers = parseInt(settings.maxPlayers, 10) || 6;
-  if (maxPlayers < 3 || maxPlayers > 6) {
-    return { valid: false, error: 'Player capacity must be between 3 and 6.' };
+  const maxPlayers = parseInt(settings.maxPlayers, 10) || 10;
+  if (maxPlayers < 3 || maxPlayers > 10) {
+    return { valid: false, error: 'Player capacity must be between 3 and 10.' };
   }
 
   const undercoverCount = parseInt(settings.undercoverCount, 10) || 1;
   if (maxPlayers <= 4 && undercoverCount !== 1) {
     return { valid: false, error: 'For 3-4 players, exactly 1 Undercover is required.' };
   }
-  if (maxPlayers >= 5 && (undercoverCount < 1 || undercoverCount > 2)) {
+  if (maxPlayers >= 5 && maxPlayers <= 6 && (undercoverCount < 1 || undercoverCount > 2)) {
     return { valid: false, error: 'For 5-6 players, select 1 or 2 Undercovers.' };
+  }
+  if (maxPlayers >= 7 && (undercoverCount < 1 || undercoverCount > 3)) {
+    return { valid: false, error: 'For 7-10 players, select 1 to 3 Undercovers.' };
   }
 
   const category = sanitizeString(settings.category || 'Random', 20);
@@ -54,6 +57,18 @@ export function validateRoomSettings(settings = {}) {
       discussionDuration: parseInt(settings.discussionDuration, 10) || 45
     }
   };
+}
+
+export function validateChatMessage(text) {
+  if (typeof text !== 'string') {
+    return { valid: false, error: 'Message cannot be empty.' };
+  }
+  // Remove ASCII control characters except standard spaces, keep normal punctuation
+  const clean = text.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 200);
+  if (!clean) {
+    return { valid: false, error: 'Message cannot be empty.' };
+  }
+  return { valid: true, text: clean };
 }
 
 export function validateClue(clue) {

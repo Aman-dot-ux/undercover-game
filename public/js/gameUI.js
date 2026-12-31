@@ -10,6 +10,11 @@ class GameUI {
     this.selectedCandidateId = null;
     this.hasVotedCurrentRound = false;
     this.isCardFlipped = false;
+    this.renderedChatIds = new Set();
+    this.isChatOpen = false;
+    this.unreadChatCount = 0;
+    this.lastClueCount = 0;
+    this.lastDiscussionClueCount = 0;
   }
 
   // =========================================================================
@@ -134,7 +139,15 @@ class GameUI {
         const catSelect = document.getElementById('lobby-setting-category');
         const undSelect = document.getElementById('lobby-setting-undercover');
         if (catSelect && lobbyData.settings.category) catSelect.value = lobbyData.settings.category;
-        if (undSelect && lobbyData.settings.undercoverCount) undSelect.value = lobbyData.settings.undercoverCount;
+        if (undSelect) {
+          const maxP = lobbyData.settings.maxPlayers || 10;
+          Array.from(undSelect.options).forEach(opt => {
+            const val = parseInt(opt.value, 10);
+            if (val === 2) opt.disabled = maxP < 5;
+            if (val === 3) opt.disabled = maxP < 7;
+          });
+          if (lobbyData.settings.undercoverCount) undSelect.value = lobbyData.settings.undercoverCount;
+        }
       } else {
         hostControls.classList.add('hidden');
       }
@@ -280,7 +293,8 @@ class GameUI {
 
     if (myClueBox) {
       if (isMyTurn && me && me.isAlive && !me.hasGivenClue) {
-        if (myClueBox.classList.contains('hidden')) {
+        const wasHidden = myClueBox.classList.contains('hidden');
+        if (wasHidden) {
           if (inputClue) inputClue.value = '';
           const btnSubmit = myClueBox.querySelector('button[type="submit"]');
           if (btnSubmit) {
@@ -289,17 +303,21 @@ class GameUI {
           }
         }
         myClueBox.classList.remove('hidden');
-        if (inputClue && document.activeElement !== inputClue) {
-          inputClue.focus();
+        const chatInputFocused = document.activeElement?.id === 'chat-input';
+        if (wasHidden && inputClue && !this.isChatOpen && !chatInputFocused) {
+          inputClue.focus({ preventScroll: true });
         }
       } else {
         myClueBox.classList.add('hidden');
       }
     }
 
-    // Render Clues List
+    // Render Clues List while preserving user scroll position
     const cluesList = document.getElementById('clues-list');
     if (cluesList) {
+      const prevScrollTop = cluesList.scrollTop;
+      const wasNearBottom = (cluesList.scrollHeight - cluesList.scrollTop - cluesList.clientHeight) < 48;
+
       cluesList.innerHTML = '';
       const order = state.turnOrder || [];
       let clueCount = 0;
@@ -356,6 +374,13 @@ class GameUI {
         });
         cluesList.appendChild(histContainer);
       }
+
+      if (clueCount > this.lastClueCount && wasNearBottom) {
+        cluesList.scrollTop = cluesList.scrollHeight;
+      } else {
+        cluesList.scrollTop = prevScrollTop;
+      }
+      this.lastClueCount = clueCount;
     }
   }
 
@@ -384,14 +409,17 @@ class GameUI {
       }
     }
 
-    // Discussion Clues Recap
+    // Discussion Clues Recap (preserve scroll position on state updates)
     const recapList = document.getElementById('discussion-clues-list');
     if (recapList) {
+      const prevScrollTop = recapList.scrollTop;
+      let totalClues = 0;
       recapList.innerHTML = '';
       (state.turnOrder || []).forEach(pid => {
         const text = state.clues[pid];
         const p = state.players.find(pl => pl.id === pid);
         if (text && p) {
+          totalClues++;
           const item = document.createElement('div');
           item.className = 'clue-item';
           item.innerHTML = `
@@ -434,6 +462,11 @@ class GameUI {
         });
         recapList.appendChild(histContainer);
       }
+
+      if (totalClues === this.lastDiscussionClueCount) {
+        recapList.scrollTop = prevScrollTop;
+      }
+      this.lastDiscussionClueCount = totalClues;
     }
   }
 
@@ -746,6 +779,193 @@ class GameUI {
         hostControls.classList.add('hidden');
       }
     }
+  }
+
+  // =========================================================================
+  // ALWAYS-ON ROOM CHAT (Smooth incremental rendering & smart scroll)
+  // =========================================================================
+  showChatWidget(visible) {
+    const widget = document.getElementById('floating-chat-widget');
+    const content = document.querySelector('.content-area');
+    if (widget) {
+      if (visible) {
+        widget.classList.remove('hidden');
+      } else {
+        widget.classList.add('hidden');
+        this.closeChatDrawer();
+      }
+    }
+    if (content) {
+      content.classList.toggle('has-floating-bar', Boolean(visible));
+    }
+  }
+
+  isChatNearBottom() {
+    const list = document.getElementById('chat-messages');
+    if (!list) return true;
+    return (list.scrollHeight - list.scrollTop - list.clientHeight) < 64;
+  }
+
+  scrollChatToBottom(smooth = false) {
+    const list = document.getElementById('chat-messages');
+    const jumpBtn = document.getElementById('chat-scroll-bottom-btn');
+    if (!list) return;
+    requestAnimationFrame(() => {
+      if (smooth) {
+        list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+      } else {
+        list.scrollTop = list.scrollHeight;
+      }
+    });
+    if (jumpBtn) jumpBtn.classList.add('hidden');
+  }
+
+  updateChatUnreadBadge() {
+    const badge = document.getElementById('chat-unread-badge');
+    if (!badge) return;
+    if (this.unreadChatCount > 0 && !this.isChatOpen) {
+      badge.textContent = this.unreadChatCount > 99 ? '99+' : String(this.unreadChatCount);
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+  }
+
+  openChatDrawer() {
+    const drawer = document.getElementById('chat-drawer');
+    const backdrop = document.getElementById('chat-backdrop');
+    if (!drawer) return;
+
+    this.isChatOpen = true;
+    this.unreadChatCount = 0;
+    this.updateChatUnreadBadge();
+
+    drawer.classList.remove('hidden');
+    if (backdrop) backdrop.classList.remove('hidden');
+    document.body.classList.add('chat-open');
+
+    this.scrollChatToBottom(false);
+  }
+
+  closeChatDrawer() {
+    const drawer = document.getElementById('chat-drawer');
+    const backdrop = document.getElementById('chat-backdrop');
+    const input = document.getElementById('chat-input');
+    this.isChatOpen = false;
+    if (drawer) {
+      drawer.classList.add('hidden');
+      drawer.style.height = '';
+      drawer.style.bottom = '';
+    }
+    if (backdrop) backdrop.classList.add('hidden');
+    document.body.classList.remove('chat-open');
+    if (input && document.activeElement === input) {
+      input.blur();
+    }
+  }
+
+  toggleChatDrawer() {
+    if (this.isChatOpen) {
+      this.closeChatDrawer();
+    } else {
+      this.openChatDrawer();
+    }
+  }
+
+  resetChat() {
+    this.renderedChatIds.clear();
+    this.unreadChatCount = 0;
+    this.updateChatUnreadBadge();
+    const list = document.getElementById('chat-messages');
+    const jumpBtn = document.getElementById('chat-scroll-bottom-btn');
+    if (list) {
+      list.innerHTML = '<div id="chat-empty-state" class="chat-empty-state">No messages yet. Say hi to the room!</div>';
+    }
+    if (jumpBtn) jumpBtn.classList.add('hidden');
+    this.closeChatDrawer();
+  }
+
+  setChatHistory(messages, myPlayerId) {
+    if (!Array.isArray(messages)) return;
+    const list = document.getElementById('chat-messages');
+    if (!list) return;
+
+    // Only append messages not already rendered so scroll stays rock-steady on sync
+    const wasNearBottom = this.isChatNearBottom();
+    let added = 0;
+    messages.forEach(msg => {
+      if (msg && msg.id && !this.renderedChatIds.has(msg.id)) {
+        this._insertChatBubble(list, msg, myPlayerId);
+        added++;
+      }
+    });
+
+    if (added > 0 && (this.isChatOpen && wasNearBottom)) {
+      this.scrollChatToBottom(false);
+    }
+  }
+
+  appendChatMessage(msg, myPlayerId) {
+    if (!msg || !msg.id || this.renderedChatIds.has(msg.id)) return;
+    const list = document.getElementById('chat-messages');
+    const jumpBtn = document.getElementById('chat-scroll-bottom-btn');
+    if (!list) return;
+
+    const isSelf = msg.playerId === myPlayerId;
+    const wasNearBottom = this.isChatNearBottom();
+
+    this._insertChatBubble(list, msg, myPlayerId);
+
+    if (this.isChatOpen) {
+      if (isSelf || wasNearBottom) {
+        this.scrollChatToBottom(true);
+      } else if (jumpBtn) {
+        jumpBtn.classList.remove('hidden');
+      }
+    } else if (!isSelf) {
+      this.unreadChatCount += 1;
+      this.updateChatUnreadBadge();
+    }
+  }
+
+  _insertChatBubble(list, msg, myPlayerId) {
+    this.renderedChatIds.add(msg.id);
+    const emptyState = document.getElementById('chat-empty-state');
+    if (emptyState) emptyState.remove();
+
+    const isSelf = msg.playerId === myPlayerId;
+    const bubble = document.createElement('div');
+    bubble.className = `chat-msg ${isSelf ? 'chat-msg-self' : 'chat-msg-other'} ${msg.isEliminated ? 'chat-msg-ghost' : ''}`;
+    bubble.dataset.msgId = msg.id;
+
+    const meta = document.createElement('div');
+    meta.className = 'chat-msg-meta';
+
+    const author = document.createElement('span');
+    author.className = 'chat-msg-author';
+    author.textContent = isSelf ? 'You' : (msg.nickname || 'Player');
+    meta.appendChild(author);
+
+    if (msg.isEliminated) {
+      const ghost = document.createElement('span');
+      ghost.className = 'chat-msg-ghost-tag';
+      ghost.textContent = '👻 Out';
+      meta.appendChild(ghost);
+    }
+
+    const time = document.createElement('span');
+    time.className = 'chat-msg-time';
+    const d = new Date(msg.timestamp || Date.now());
+    time.textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    meta.appendChild(time);
+
+    const body = document.createElement('div');
+    body.className = 'chat-msg-text';
+    body.textContent = msg.text || '';
+
+    bubble.appendChild(meta);
+    bubble.appendChild(body);
+    list.appendChild(bubble);
   }
 
   // =========================================================================

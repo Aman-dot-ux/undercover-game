@@ -9,6 +9,8 @@ export function setupSocketHandlers(io, roomManager) {
   const tieRevoteTimers = new Map();
   // Map of active game ending countdown timers: roomCode -> timerInterval
   const endingTimers = new Map();
+  // Lightweight per-socket chat burst limiter: socketId -> array of timestamps
+  const chatRateHistory = new Map();
 
   function clearEndingTimer(roomCode) {
     if (endingTimers.has(roomCode)) {
@@ -144,6 +146,7 @@ export function setupSocketHandlers(io, roomManager) {
         });
 
         io.to(result.roomCode).emit('room:lobby_update', roomManager.getLobbyState(result.roomCode));
+        socket.emit('chat:history', roomManager.getChatHistory(result.roomCode));
       } catch (err) {
         console.error('Error creating room:', err);
         callback?.({ success: false, error: 'Internal server error creating room.' });
@@ -171,6 +174,7 @@ export function setupSocketHandlers(io, roomManager) {
         });
 
         io.to(result.roomCode).emit('room:lobby_update', roomManager.getLobbyState(result.roomCode));
+        socket.emit('chat:history', roomManager.getChatHistory(result.roomCode));
       } catch (err) {
         console.error('Error joining room:', err);
         callback?.({ success: false, error: 'Internal server error joining room.' });
@@ -211,6 +215,7 @@ export function setupSocketHandlers(io, roomManager) {
         } else {
           io.to(result.roomCode).emit('room:lobby_update', roomManager.getLobbyState(result.roomCode));
         }
+        socket.emit('chat:history', roomManager.getChatHistory(result.roomCode));
       } catch (err) {
         console.error('Error reconnecting:', err);
         callback?.({ success: false, error: 'Reconnection failed.' });
@@ -249,6 +254,7 @@ export function setupSocketHandlers(io, roomManager) {
         } else {
           socket.emit('room:lobby_update', roomManager.getLobbyState(result.roomCode));
         }
+        socket.emit('chat:history', roomManager.getChatHistory(result.roomCode));
       } catch (err) {
         console.error('Error in room:sync:', err);
         callback?.({ success: false, error: 'Sync failed.' });
@@ -640,9 +646,37 @@ export function setupSocketHandlers(io, roomManager) {
     });
 
     // -----------------------------------------------------------------
+    // CHAT: SEND MESSAGE (Any player in room, any phase, alive or eliminated)
+    // -----------------------------------------------------------------
+    socket.on('chat:send', ({ roomCode, playerId, text }, callback) => {
+      try {
+        const now = Date.now();
+        const recent = (chatRateHistory.get(socket.id) || []).filter(ts => now - ts < 5000);
+        if (recent.length >= 20) {
+          return callback?.({ success: false, error: 'Slow down a bit! Too many messages.' });
+        }
+
+        const result = roomManager.addChatMessage(roomCode, playerId, text);
+        if (!result.success) {
+          return callback?.({ success: false, error: result.error });
+        }
+
+        recent.push(now);
+        chatRateHistory.set(socket.id, recent);
+
+        io.to(result.roomCode).emit('chat:message', result.message);
+        callback?.({ success: true, message: result.message });
+      } catch (err) {
+        console.error('Error sending chat message:', err);
+        callback?.({ success: false, error: 'Could not send message.' });
+      }
+    });
+
+    // -----------------------------------------------------------------
     // DISCONNECTION
     // -----------------------------------------------------------------
     socket.on('disconnect', () => {
+      chatRateHistory.delete(socket.id);
       const info = roomManager.handleDisconnect(socket.id);
       if (info && info.room) {
         io.to(info.room.code).emit('room:lobby_update', roomManager.getLobbyState(info.room.code));

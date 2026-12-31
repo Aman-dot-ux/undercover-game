@@ -35,6 +35,8 @@ class ScreenManager {
       return;
     }
 
+    const screenChanged = this.currentScreen !== screenName;
+
     Object.entries(this.screens).forEach(([name, el]) => {
       if (el) {
         if (name === screenName) {
@@ -46,12 +48,16 @@ class ScreenManager {
     });
 
     this.currentScreen = screenName;
-    window.scrollTo(0, 0);
+    if (screenChanged) {
+      window.scrollTo(0, 0);
+    }
   }
 
   showPhase(phaseName) {
     // Ensure game screen is active
     this.showScreen('game');
+
+    const phaseChanged = this.currentPhase !== phaseName;
 
     Object.entries(this.phaseViews).forEach(([name, el]) => {
       if (el) {
@@ -64,7 +70,9 @@ class ScreenManager {
     });
 
     this.currentPhase = phaseName;
-    window.scrollTo(0, 0);
+    if (phaseChanged) {
+      window.scrollTo(0, 0);
+    }
   }
 
   updateNavRoom(roomCode) {

@@ -14,6 +14,7 @@ class App {
     this.currentLobby = null;
     this.currentState = null;
     this.privateRole = null;
+    this.socketEventsBound = false;
   }
 
   init() {
@@ -27,6 +28,7 @@ class App {
     this.bindNavigation();
     this.bindForms();
     this.bindInGameControls();
+    this.bindChatControls();
     voiceManager.init();
 
     // 4. Initialize PWA / WebAPK install support & Service Worker
@@ -211,6 +213,25 @@ class App {
   // =========================================================================
   bindForms() {
     // Create Room Form
+    const createMaxPlayersEl = document.getElementById('create-max-players');
+    const createUndercoverEl = document.getElementById('create-undercover-count');
+    const syncCreateUndercoverOptions = () => {
+      if (!createMaxPlayersEl || !createUndercoverEl) return;
+      const maxP = parseInt(createMaxPlayersEl.value, 10) || 10;
+      Array.from(createUndercoverEl.options).forEach(opt => {
+        const val = parseInt(opt.value, 10);
+        if (val === 2) opt.disabled = maxP < 5;
+        if (val === 3) opt.disabled = maxP < 7;
+      });
+      const currentVal = parseInt(createUndercoverEl.value, 10) || 1;
+      if (maxP <= 4 && currentVal > 1) createUndercoverEl.value = '1';
+      else if (maxP <= 6 && currentVal > 2) createUndercoverEl.value = '2';
+    };
+    if (createMaxPlayersEl) {
+      createMaxPlayersEl.addEventListener('change', syncCreateUndercoverOptions);
+      syncCreateUndercoverOptions();
+    }
+
     const formCreate = document.getElementById('form-create-room');
     if (formCreate) {
       formCreate.addEventListener('submit', (e) => {
@@ -218,7 +239,7 @@ class App {
         sounds.playClick();
 
         const nickname = document.getElementById('create-nickname')?.value.trim();
-        const maxPlayers = parseInt(document.getElementById('create-max-players')?.value, 10) || 6;
+        const maxPlayers = parseInt(document.getElementById('create-max-players')?.value, 10) || 10;
         const undercoverCount = parseInt(document.getElementById('create-undercover-count')?.value, 10) || 1;
         const category = document.getElementById('create-category')?.value || 'Random';
         const discussionDuration = parseInt(document.getElementById('create-discussion-time')?.value, 10) || 45;
@@ -244,6 +265,8 @@ class App {
           if (res && res.success) {
             screens.updateNavRoom(res.roomCode);
             screens.showScreen('lobby');
+            gameUI.resetChat();
+            gameUI.showChatWidget(true);
             screens.showToast(`Room ${res.roomCode} created!`, 'success');
             voiceManager.joinRoom(res.roomCode, res.playerId);
           } else {
@@ -281,6 +304,8 @@ class App {
           if (res && res.success) {
             screens.updateNavRoom(res.roomCode);
             screens.showScreen('lobby');
+            gameUI.resetChat();
+            gameUI.showChatWidget(true);
             screens.showToast(`Joined Room ${res.roomCode}!`, 'success');
             voiceManager.joinRoom(res.roomCode, res.playerId);
           } else {
@@ -522,6 +547,8 @@ class App {
         screens.showToast('You left the game.', 'info');
       });
       voiceManager.leaveRoom();
+      gameUI.resetChat();
+      gameUI.showChatWidget(false);
       this.currentLobby = null;
       this.currentState = null;
       this.privateRole = null;
@@ -541,10 +568,108 @@ class App {
   }
 
   // =========================================================================
+  // ALWAYS-ON ROOM CHAT CONTROLS
+  // =========================================================================
+  bindChatControls() {
+    const btnToggle = document.getElementById('btn-chat-toggle');
+    const btnClose = document.getElementById('btn-chat-close');
+    const backdrop = document.getElementById('chat-backdrop');
+    const formChat = document.getElementById('form-chat-send');
+    const chatInput = document.getElementById('chat-input');
+    const chatList = document.getElementById('chat-messages');
+    const jumpBtn = document.getElementById('chat-scroll-bottom-btn');
+    const drawer = document.getElementById('chat-drawer');
+
+    if (btnToggle) {
+      btnToggle.addEventListener('click', () => {
+        sounds.playClick();
+        gameUI.toggleChatDrawer();
+      });
+    }
+
+    if (btnClose) {
+      btnClose.addEventListener('click', () => {
+        sounds.playClick();
+        gameUI.closeChatDrawer();
+      });
+    }
+
+    if (backdrop) {
+      backdrop.addEventListener('click', () => {
+        gameUI.closeChatDrawer();
+      });
+    }
+
+    if (jumpBtn) {
+      jumpBtn.addEventListener('click', () => {
+        gameUI.scrollChatToBottom(true);
+      });
+    }
+
+    if (chatList) {
+      chatList.addEventListener('scroll', () => {
+        if (gameUI.isChatNearBottom() && jumpBtn) {
+          jumpBtn.classList.add('hidden');
+        }
+      }, { passive: true });
+    }
+
+    if (formChat && chatInput) {
+      formChat.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        const btnSend = document.getElementById('btn-chat-send');
+        if (btnSend) btnSend.disabled = true;
+
+        client.sendChatMessage(text, (res) => {
+          if (btnSend) btnSend.disabled = false;
+          if (res && res.success) {
+            chatInput.value = '';
+            // Ensure optimistic scroll stays smooth when server echoes message
+            gameUI.scrollChatToBottom(true);
+          } else {
+            screens.showToast(res?.error || 'Could not send message.', 'error');
+          }
+        });
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && gameUI.isChatOpen) {
+        gameUI.closeChatDrawer();
+      }
+    });
+
+    // Mobile virtual keyboard adjustment using visualViewport
+    if (window.visualViewport && drawer) {
+      const adjustForKeyboard = () => {
+        if (!gameUI.isChatOpen) return;
+        const vv = window.visualViewport;
+        const keyboardOffset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+        if (keyboardOffset > 80) {
+          drawer.style.bottom = `${keyboardOffset}px`;
+          drawer.style.height = `${Math.max(220, Math.min(vv.height * 0.88, 560))}px`;
+          if (gameUI.isChatNearBottom()) {
+            gameUI.scrollChatToBottom(false);
+          }
+        } else {
+          drawer.style.bottom = '';
+          drawer.style.height = '';
+        }
+      };
+      window.visualViewport.addEventListener('resize', adjustForKeyboard);
+      window.visualViewport.addEventListener('scroll', adjustForKeyboard);
+    }
+  }
+
+  // =========================================================================
   // SOCKET.IO INCOMING EVENTS
   // =========================================================================
   bindSocketEvents() {
-    if (!client.socket) return;
+    if (!client.socket || this.socketEventsBound) return;
+    this.socketEventsBound = true;
 
     // Lobby updates
     client.socket.on('room:lobby_update', (lobbyData) => {
@@ -557,6 +682,7 @@ class App {
       this.currentLobby = lobbyData;
       client.isHost = lobbyData.hostId === client.playerId;
       screens.updateNavRoom(lobbyData.roomCode);
+      gameUI.showChatWidget(true);
       if (!voiceManager.isConnected && !voiceManager.isConnecting) {
         voiceManager.joinRoom(lobbyData.roomCode, client.playerId);
       }
@@ -591,6 +717,7 @@ class App {
       if (!me) return;
 
       this.currentState = state;
+      gameUI.showChatWidget(true);
 
       // Update Top Status Bar
       const roundNumEl = document.getElementById('game-round-num');
@@ -732,10 +859,23 @@ class App {
       sounds.playTick?.();
     });
 
+    // Always-on Room Chat history & live messages
+    client.socket.on('chat:history', (messages) => {
+      if (!client.roomCode || !client.playerId) return;
+      gameUI.setChatHistory(messages, client.playerId);
+    });
+
+    client.socket.on('chat:message', (message) => {
+      if (!client.roomCode || !client.playerId) return;
+      gameUI.appendChatMessage(message, client.playerId);
+    });
+
     // Player kicked by host
     client.socket.on('room:kicked', () => {
       client.clearSession();
       voiceManager.leaveRoom();
+      gameUI.resetChat();
+      gameUI.showChatWidget(false);
       this.currentLobby = null;
       this.currentState = null;
       this.privateRole = null;

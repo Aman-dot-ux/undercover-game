@@ -255,6 +255,18 @@ class SocketClient {
     });
   }
 
+  sendChatMessage(text, callback) {
+    if (!this.roomCode || !this.playerId) {
+      if (callback) callback({ success: false, error: 'Not in a room.' });
+      return;
+    }
+    this.socket.emit('chat:send', {
+      roomCode: this.roomCode,
+      playerId: this.playerId,
+      text
+    }, callback);
+  }
+
   leaveGame(callback) {
     if (!this.roomCode || !this.playerId) {
       this.clearSession();

@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import { GameEngine, PHASES } from '../game/engine.js';
 import { ScoreManager } from '../game/scoring.js';
-import { validateNickname, validateRoomSettings } from './validation.js';
+import { validateNickname, validateRoomSettings, validateChatMessage } from './validation.js';
 
 export class RoomManager {
   constructor() {
@@ -56,6 +56,7 @@ export class RoomManager {
           connected: false
         }
       ],
+      messages: [],
       engine: null
     };
 
@@ -240,7 +241,8 @@ export class RoomManager {
       return { success: false, error: 'Only the host can modify settings.' };
     }
 
-    const check = validateRoomSettings(newSettings);
+    const merged = { ...room.settings, ...newSettings };
+    const check = validateRoomSettings(merged);
     if (!check.valid) {
       return { success: false, error: check.error };
     }
@@ -248,6 +250,59 @@ export class RoomManager {
     room.settings = { ...room.settings, ...check.settings };
     room.lastActivity = Date.now();
     return { success: true, settings: room.settings };
+  }
+
+  addChatMessage(roomCode, playerId, text) {
+    const room = this.getRoom(roomCode);
+    if (!room) {
+      return { success: false, error: 'Room not found.' };
+    }
+
+    const player = room.players.find(p => p.id === playerId);
+    if (!player) {
+      return { success: false, error: 'You are not in this room.' };
+    }
+
+    const msgCheck = validateChatMessage(text);
+    if (!msgCheck.valid) {
+      return { success: false, error: msgCheck.error };
+    }
+
+    if (!Array.isArray(room.messages)) {
+      room.messages = [];
+    }
+
+    const enginePlayer = room.engine?.players?.find(p => p.id === playerId);
+    const isEliminated = Boolean(
+      room.engine &&
+      room.engine.phase !== PHASES.LOBBY &&
+      enginePlayer &&
+      !enginePlayer.isAlive
+    );
+
+    const message = {
+      id: crypto.randomUUID(),
+      playerId: player.id,
+      nickname: player.nickname,
+      text: msgCheck.text,
+      timestamp: Date.now(),
+      isEliminated
+    };
+
+    room.messages.push(message);
+    // Keep last 200 messages to bound memory
+    if (room.messages.length > 200) {
+      room.messages.splice(0, room.messages.length - 200);
+    }
+
+    room.lastActivity = Date.now();
+    return { success: true, message, roomCode: room.code };
+  }
+
+  getChatHistory(roomCode) {
+    const room = this.getRoom(roomCode);
+    if (!room || !Array.isArray(room.messages)) return [];
+    return room.messages;
   }
 
   cleanupAbandonedRooms() {

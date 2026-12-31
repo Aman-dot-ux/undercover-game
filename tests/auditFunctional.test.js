@@ -39,11 +39,14 @@ test('Audit Phase 2: Functional Testing & Boundary Validation', async (t) => {
   });
 
   await t.test('2. Room Settings Validation & Rules Enforcement', () => {
-    // Capacity limits: min 3, max 6
+    // Capacity limits: min 3, max 10
     assert.strictEqual(validateRoomSettings({ maxPlayers: 2 }).valid, false, 'Capacity 2 must be rejected');
-    assert.strictEqual(validateRoomSettings({ maxPlayers: 7 }).valid, false, 'Capacity 7 must be rejected');
+    assert.strictEqual(validateRoomSettings({ maxPlayers: 11 }).valid, false, 'Capacity 11 must be rejected');
     assert.strictEqual(validateRoomSettings({ maxPlayers: 3, undercoverCount: 1 }).valid, true);
     assert.strictEqual(validateRoomSettings({ maxPlayers: 6, undercoverCount: 2 }).valid, true);
+    assert.strictEqual(validateRoomSettings({ maxPlayers: 7, undercoverCount: 3 }).valid, true);
+    assert.strictEqual(validateRoomSettings({ maxPlayers: 10, undercoverCount: 3 }).valid, true);
+    assert.strictEqual(validateRoomSettings({ maxPlayers: 6, undercoverCount: 3 }).valid, false, '6 players cannot have 3 undercovers');
 
     // Undercover count limits for small rooms
     assert.strictEqual(

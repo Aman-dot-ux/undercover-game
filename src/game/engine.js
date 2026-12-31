@@ -82,7 +82,8 @@ export class GameEngine {
     const playerCount = connectedPlayers.length;
     let undercoverCount = settings.undercoverCount || 1;
     if (playerCount <= 4) undercoverCount = 1;
-    if (playerCount >= 5 && undercoverCount > 2) undercoverCount = 2;
+    else if (playerCount <= 6 && undercoverCount > 2) undercoverCount = 2;
+    else if (playerCount >= 7 && undercoverCount > 3) undercoverCount = 3;
 
     const roles = Array(playerCount).fill('civilian');
     for (let i = 0; i < undercoverCount; i++) {

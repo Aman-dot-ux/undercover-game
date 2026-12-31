@@ -1,7 +1,7 @@
 {
   "name": "undercover-game",
   "version": "1.0.0",
-  "description": "Complete browser-based Wi-Fi multiplayer party game for 3-6 players",
+  "description": "Complete browser-based Wi-Fi multiplayer party game for 3-10 players",
   "main": "server.js",
   "type": "module",
   "scripts": {
